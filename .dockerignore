@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+.server.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.env*.local
+npm-debug.log*

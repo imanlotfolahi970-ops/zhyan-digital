@@ -1,0 +1,618 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vazirmatn — self-hosted variable font (no build-time network dependency) */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74,
+    U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE,
+    U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42,
+    U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54,
+    U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64,
+    U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E,
+    U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB,
+    U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Vazirmatn-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-vazirmatn: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --c-surface: 255 255 255;
+  --c-elevated: 255 255 255;
+  --c-line: 229 229 229;
+  --c-ink: 22 22 22;
+  --c-muted: 123 131 144;
+  --c-primary: 239 57 79;
+  --c-primary-soft: 40 150 251;
+  --c-accent: 40 150 251;
+  --c-deal: 237 25 68;
+  --c-success: 52 211 153;
+  color-scheme: light;
+}
+
+/* ---- Reference theme (zhyandigital.ir) : HSL triplets ---- */
+:root, [data-theme="default"] {
+  --twc-app-service-desc: 217.9 10.6% 64.9%;
+  --twc-app-service-icon: 0 0% 64.7%;
+  --twc-app-service-icon-bg: 240 3.4% 94.3%;
+  --twc-app-service-title: 218.8 8% 41.8%;
+  --twc-auth-bg: 0 0% 100%;
+  --twc-auth-border: 220 13% 91%;
+  --twc-auth-desc: 218.8 8% 41.8%;
+  --twc-auth-h-bg: 13.3 42.9% 95.9%;
+  --twc-auth-h-icon: 357.5 85.7% 72.5%;
+  --twc-auth-icon: 357.5 85.7% 72.5%;
+  --twc-auth-inp-bg: 0 0% 100%;
+  --twc-auth-inp-border: 0 0% 83.1%;
+  --twc-auth-inp-border-active: 198.6 88.7% 48.4%;
+  --twc-auth-inp-placeholder: 0 0% 38.4%;
+  --twc-auth-inp-title: 216 4.1% 52.5%;
+  --twc-auth-link: 208.7 96.3% 57.1%;
+  --twc-auth-link-hover: 208.8 72.5% 45.7%;
+  --twc-auth-title: 221.5 14.9% 34.1%;
+  --twc-badge-bg: 349.7 89.2% 60.2%;
+  --twc-badge-title: 0 0% 100%;
+  --twc-blog-bg: 352.7 85% 58%;
+  --twc-blog-border: 0 0% 89.8%;
+  --twc-blog-btn: 357.5 85.7% 72.5%;
+  --twc-blog-btn-hover: 357.8 61.4% 65.5%;
+  --twc-blog-btn-title: 0 0% 100%;
+  --twc-blog-btn-title-hover: 0 0% 100%;
+  --twc-blog-cat-bg-active: 349.7 89.2% 60.2%;
+  --twc-blog-cat-title: 240 5.2% 33.9%;
+  --twc-blog-cat-title-active: 0 0% 100%;
+  --twc-blog-cm-bg: 210 22.2% 96.5%;
+  --twc-blog-cm-inp-bg: 0 0% 100%;
+  --twc-blog-cm-inp-label: 213.3 8.3% 42.7%;
+  --twc-blog-cm-inp-title: 0 6.6% 23.9%;
+  --twc-blog-cm-item-bg: 210 22.2% 96.5%;
+  --twc-blog-cm-item-border: 210 22.2% 96.5%;
+  --twc-blog-cm-item-content: 214.3 3.5% 39.4%;
+  --twc-blog-cm-item-date: 214.3 3.5% 39.4%;
+  --twc-blog-cm-item-user: 214.3 3.5% 39.4%;
+  --twc-blog-desc: 0 0% 100%;
+  --twc-blog-item-badge-bg: 0 0% 100%;
+  --twc-blog-item-badge-text: 240 5.2% 33.9%;
+  --twc-blog-item-bg: 0 0% 100%;
+  --twc-blog-item-bg-img: 210 22.2% 96.5%;
+  --twc-blog-item-cm: 218.8 8% 41.8%;
+  --twc-blog-item-content: 213.3 8.3% 42.7%;
+  --twc-blog-item-date: 218.2 6.1% 64.9%;
+  --twc-blog-item-desc: 218.8 8% 41.8%;
+  --twc-blog-item-title: 221.5 14.9% 34.1%;
+  --twc-blog-search-btn: 240 5.3% 26.1%;
+  --twc-blog-search-btn-hover: 240 3.8% 46.1%;
+  --twc-blog-search-inp-bg: 0 0% 100%;
+  --twc-blog-tag-bg: 210 22.2% 96.5%;
+  --twc-blog-tag-bg-hover: 349.7 89.2% 60.2%;
+  --twc-blog-tag-title: 221.5 14.9% 34.1%;
+  --twc-blog-tag-title-hover: 0 0% 100%;
+  --twc-blog-title: 0 0% 100%;
+  --twc-body: 0 0% 100%;
+  --twc-border: 0 0% 89.8%;
+  --twc-breadcrumb-hover: 0 0% 32.2%;
+  --twc-breadcrumb-title: 0 0% 45.1%;
+  --twc-btn-bg: 349.7 89.2% 60.2%;
+  --twc-btn-bg-hover: 346.8 77.2% 49.8%;
+  --twc-btn-cancel-btn: 0 0% 100%;
+  --twc-btn-cancel-btn-border: 349.7 89.2% 60.2%;
+  --twc-btn-cancel-btn-title: 349.7 89.2% 60.2%;
+  --twc-btn-title: 0 0% 100%;
+  --twc-btn-title-hover: 0 0% 100%;
+  --twc-cart-border: 0 0% 87.8%;
+  --twc-cart-desc: 0 0% 38.4%;
+  --twc-cart-gift-border: 100.3 100% 34.1%;
+  --twc-cart-gift-icon: 100.3 100% 34.1%;
+  --twc-cart-gift-item-bg: 100 31% 94.3%;
+  --twc-cart-gift-item-title: 100.3 100% 34.1%;
+  --twc-cart-gift-title: 0 0% 4.7%;
+  --twc-cart-inp-bg: 0 0% 98%;
+  --twc-cart-inp-border: 216 4.1% 76.3%;
+  --twc-cart-inp-border-active: 186.5 78.8% 46.3%;
+  --twc-cart-inp-placeholder: 216 3.5% 72.4%;
+  --twc-cart-inp-title: 0 6.6% 23.9%;
+  --twc-cart-item-desc: 218.2 5.3% 40.6%;
+  --twc-cart-item-discount: 349.7 89.2% 60.2%;
+  --twc-cart-item-incredible: 349.7 89.2% 60.2%;
+  --twc-cart-item-price: 220 9% 39.2%;
+  --twc-cart-item-subtotal: 213.3 6.6% 26.9%;
+  --twc-cart-item-title: 0 0% 4.7%;
+  --twc-cart-link: 213.1 93.9% 67.8%;
+  --twc-cart-link-hover: 208.7 96.3% 57.1%;
+  --twc-cart-opt-bg: 0 0% 100%;
+  --twc-cart-opt-border: 220 9% 39.2%;
+  --twc-cart-opt-desc: 216 4.1% 52.5%;
+  --twc-cart-opt-selected-border: 186.5 78.8% 46.3%;
+  --twc-cart-opt-title: 0 6.6% 23.9%;
+  --twc-cart-title: 0 0% 4.7%;
+  --twc-cart-warning-bg: 355.6 100% 94.7%;
+  --twc-cart-warning-text: 349.7 89.2% 60.2%;
+  --twc-chk-active: 352.7 85% 58%;
+  --twc-chk-active-inner: 0 0% 100%;
+  --twc-chk-bg: 216 33.3% 97.1%;
+  --twc-compare-border: 240 3.4% 94.3%;
+  --twc-compare-cancel-bg: 217.9 10.6% 64.9%;
+  --twc-compare-cancel-text: 0 0% 100%;
+  --twc-compare-desc: 216 4.1% 52.5%;
+  --twc-compare-star: 45.9 96.7% 64.5%;
+  --twc-compare-title: 221.5 14.9% 34.1%;
+  --twc-contact-border: 220 13% 91%;
+  --twc-contact-border-active: 352.7 85% 58%;
+  --twc-contact-desc: 218.8 8% 41.8%;
+  --twc-contact-inp-border: 208.7 96.3% 57.1%;
+  --twc-contact-inp-title: 221.5 14.9% 34.1%;
+  --twc-contact-link: 213.1 93.9% 67.8%;
+  --twc-contact-link-hover: 208.7 96.3% 57.1%;
+  --twc-contact-title: 221.5 14.9% 34.1%;
+  --twc-counter-border: 0 0% 89.8%;
+  --twc-counter-icon: 349.7 89.2% 60.2%;
+  --twc-counter-title: 352.7 85% 58%;
+  --twc-emp-state-border: 0 0% 93.7%;
+  --twc-emp-state-desc: 218.2 5.3% 40.6%;
+  --twc-emp-state-title: 216.9 19.1% 26.7%;
+  --twc-error: 349.7 89.2% 60.2%;
+  --twc-error-icon-primary: 24 5.4% 63.9%;
+  --twc-error-icon-secondary: 33.3 5.5% 32.4%;
+  --twc-faq-bg-gradient: 240 3.3% 88.2%;
+  --twc-faq-cat-active: 240 3.3% 88.2%;
+  --twc-faq-cat-bg: 0 0% 100%;
+  --twc-faq-cat-border: 0 0% 83.1%;
+  --twc-faq-cat-title: 216 4.1% 52.5%;
+  --twc-faq-desc: 216 4.1% 52.5%;
+  --twc-faq-icon1-bg: 0 0% 100%;
+  --twc-faq-icon1-txt: 187 92.4% 69%;
+  --twc-faq-icon2-bg: 188.9 85.9% 41.8%;
+  --twc-faq-icon2-bg-opacity: .05;
+  --twc-faq-icon2-txt: 187 92.4% 69%;
+  --twc-faq-inp-border: 0 0% 83.1%;
+  --twc-faq-inp-title: 216 4.1% 52.5%;
+  --twc-faq-not-found: 215.4 16.3% 46.9%;
+  --twc-faq-qns-border: 0 0% 89.8%;
+  --twc-faq-qns-desc: 218.6 9.6% 28.6%;
+  --twc-faq-qns-title: 221.5 14.9% 34.1%;
+  --twc-faq-r-btn: 355.6 100% 94.7%;
+  --twc-faq-r-btn-hover: 352.7 85% 58%;
+  --twc-faq-r-btn-title: 352.7 85% 58%;
+  --twc-faq-r-btn-title-hover: 0 0% 100%;
+  --twc-faq-title: 240 0.7% 27.3%;
+  --twc-footer-bg: 0 0% 100%;
+  --twc-footer-copyright-bg: 0 0% 96.5%;
+  --twc-footer-copyright-border: 220 13% 91%;
+  --twc-footer-copyright-icon: 352.7 85% 58%;
+  --twc-footer-copyright-title: 214.8 13.3% 45.7%;
+  --twc-footer-descriptions-border: 220 13% 91%;
+  --twc-footer-descriptions-desc: 217.1 8.6% 52.4%;
+  --twc-footer-descriptions-title: 213.3 6.6% 26.9%;
+  --twc-footer-descriptions-title2: 213.3 6.6% 26.9%;
+  --twc-footer-links-link: 217.1 8.6% 52.4%;
+  --twc-footer-links-link-hover: 217.1 8.6% 52.4%;
+  --twc-footer-links-title: 213.3 6.6% 26.9%;
+  --twc-footer-namads-bg: 0 0% 100%;
+  --twc-footer-news-letter-btn: 349.7 89.2% 60.2%;
+  --twc-footer-news-letter-btn-hover: 346.8 77.2% 49.8%;
+  --twc-footer-news-letter-btn-title: 0 0% 100%;
+  --twc-footer-news-letter-btn-title-hover: 0 0% 100%;
+  --twc-footer-news-letter-inp-bg: 0 0% 100%;
+  --twc-footer-news-letter-inp-border: 240 4.8% 95.9%;
+  --twc-footer-news-letter-inp-title: 216.9 19.1% 26.7%;
+  --twc-footer-service-bg: 0 0% 100%;
+  --twc-footer-service-border: 0 0% 82.7%;
+  --twc-footer-service-main-bg: 0 0% 96.5%;
+  --twc-footer-service-main-title: 0 0% 8.6%;
+  --twc-footer-service-title: 0 0% 8.6%;
+  --twc-footer-service-title-hover: 215.4 16.3% 46.9%;
+  --twc-header: 0 0% 100%;
+  --twc-home-sec-bg: 0 0% 100%;
+  --twc-home-sec-desc: 218.8 8% 41.8%;
+  --twc-home-sec-title: 210 29% 24.3%;
+  --twc-incredible-badge: 0 0% 100%;
+  --twc-incredible-badge-title: 349.7 89.2% 60.2%;
+  --twc-incredible-bg: 347.8 85.5% 51.4%;
+  --twc-incredible-title: 0 0% 100%;
+  --twc-lang-bg: 0 0% 100%;
+  --twc-lang-icon: 221.5 14.9% 34.1%;
+  --twc-lang-title: 218.8 8% 41.8%;
+  --twc-lang-title-hover: 349.7 89.2% 60.2%;
+  --twc-loading-primary: 349.7 89.2% 60.2%;
+  --twc-loading-secondary: 220 13% 91%;
+  --twc-loading-title: 349.7 89.2% 60.2%;
+  --twc-m-cart-bg: 0 0% 100%;
+  --twc-m-cart-border: 0 0% 96.1%;
+  --twc-m-cart-desc: 0 0% 32.2%;
+  --twc-m-cart-discount: 349.7 89.2% 60.2%;
+  --twc-m-cart-icon: 221.5 14.9% 34.1%;
+  --twc-m-cart-icon-bg: 0 0% 100%;
+  --twc-m-cart-icon-bg-active: 352.9 81% 95.9%;
+  --twc-m-cart-icon-title: 221.5 14.9% 34.1%;
+  --twc-m-cart-icon-title-active: 221.5 14.9% 34.1%;
+  --twc-m-cart-link: 198.6 88.7% 48.4%;
+  --twc-m-cart-price: 0 6.6% 23.9%;
+  --twc-m-cart-title: 240 5.2% 33.9%;
+  --twc-m-cart-warning-bg: 355.6 100% 94.7%;
+  --twc-m-cart-warning-text: 349.7 89.2% 60.2%;
+  --twc-m-profile-bg: 0 0% 100%;
+  --twc-m-profile-bg-active: 0 0% 96.1%;
+  --twc-m-profile-border: 0 0% 89.8%;
+  --twc-m-profile-btn: 0 0% 100%;
+  --twc-m-profile-btn-hover: 0 0% 100%;
+  --twc-m-profile-btn-title: 221.5 14.9% 34.1%;
+  --twc-m-profile-btn-title-hover: 221.5 14.9% 34.1%;
+  --twc-m-profile-icon: 221.5 14.9% 34.1%;
+  --twc-m-profile-icon-bg-active: 352.9 81% 95.9%;
+  --twc-m-profile-link-active: 349.7 89.2% 60.2%;
+  --twc-m-profile-title: 221.5 14.9% 34.1%;
+  --twc-menu-bg: 0 0% 100%;
+  --twc-menu-bg-hover: 0 0% 96.1%;
+  --twc-menu-border: 0 0% 96.1%;
+  --twc-menu-title: 218.8 8% 41.8%;
+  --twc-modal-active: 187 92.4% 69%;
+  --twc-modal-bg: 0 0% 100%;
+  --twc-modal-border: 0 0% 93.7%;
+  --twc-modal-btn: 349.7 89.2% 60.2%;
+  --twc-modal-btn-hover: 346.8 77.2% 49.8%;
+  --twc-modal-btn-title: 0 0% 100%;
+  --twc-modal-btn-title-hover: 0 0% 100%;
+  --twc-modal-cancel-btn: 0 0% 100%;
+  --twc-modal-cancel-btn-border: 349.7 89.2% 60.2%;
+  --twc-modal-cancel-btn-title: 349.7 89.2% 60.2%;
+  --twc-modal-content: 215.3 25% 26.7%;
+  --twc-modal-d-btn: 216 12.2% 83.9%;
+  --twc-modal-d-btn-title: 0 0% 100%;
+  --twc-modal-desc: 220 8.9% 46.1%;
+  --twc-modal-incredible-bg: 349.7 89.2% 60.2%;
+  --twc-modal-incredible-title: 0 0% 100%;
+  --twc-modal-input: 0 0% 100%;
+  --twc-modal-input-border: 216 12.2% 83.9%;
+  --twc-modal-input-border-focus: 198.6 88.7% 48.4%;
+  --twc-modal-input-label: 215 13.8% 34.1%;
+  --twc-modal-input-title: 220.9 39.3% 11%;
+  --twc-modal-shadow: 358.1 13.8% 44.1%;
+  --twc-modal-shadow-opacity: .15;
+  --twc-modal-title: 216.9 19.1% 26.7%;
+  --twc-more-btn-link: 0 0% 100%;
+  --twc-more-btn-link-hover: 0 0% 100%;
+  --twc-more-btn2-link: 207.3 4.8% 44.5%;
+  --twc-more-btn2-link-arrow: 353.2 62.7% 50.6%;
+  --twc-new-arrivals-badge: 218.8 8% 41.8%;
+  --twc-paginate-a-bg: 349.7 89.2% 60.2%;
+  --twc-paginate-a-bg-hover: 346.8 77.2% 49.8%;
+  --twc-paginate-a-title: 0 0% 100%;
+  --twc-paginate-a-title-hover: 0 0% 100%;
+  --twc-paginate-title: 224 71.4% 4.1%;
+  --twc-paginate-title-hover: 349.7 89.2% 60.2%;
+  --twc-pnl-add-btn: 0 0% 0%;
+  --twc-pnl-add-btn-border: 349.7 89.2% 60.2%;
+  --twc-pnl-add-btn-hover: 349.7 89.2% 60.2%;
+  --twc-pnl-add-btn-opacity: 0;
+  --twc-pnl-add-btn-title: 349.7 89.2% 60.2%;
+  --twc-pnl-add-btn-title-hover: 0 0% 100%;
+  --twc-pnl-border: 220 13% 91%;
+  --twc-pnl-desc: 220 6.4% 53.9%;
+  --twc-pnl-inp-bg: 0 0% 98%;
+  --twc-pnl-inp-border: 220 13% 91%;
+  --twc-pnl-inp-border-active: 198.6 88.7% 48.4%;
+  --twc-pnl-inp-icon: 357.5 85.7% 72.5%;
+  --twc-pnl-inp-label: 0 6.6% 23.9%;
+  --twc-pnl-inp-title: 220.9 39.3% 11%;
+  --twc-pnl-link: 208.7 96.3% 57.1%;
+  --twc-pnl-link-hover: 208.8 72.5% 45.7%;
+  --twc-pnl-referral-set-bg: 10.8 100% 92.4%;
+  --twc-pnl-referral-table-bg: 210 20% 98%;
+  --twc-pnl-referral-table-head-bg: 10.8 100% 92.4%;
+  --twc-pnl-referral-table-head-bg-opacity: .38;
+  --twc-pnl-sb-active: 349.7 89.2% 60.2%;
+  --twc-pnl-sb-bg: 0 0% 100%;
+  --twc-pnl-sb-border: 220 13% 91%;
+  --twc-pnl-sb-desc: 217.9 10.6% 64.9%;
+  --twc-pnl-sb-edit: 213.1 93.9% 67.8%;
+  --twc-pnl-sb-item-bg-hover: 220 13% 91%;
+  --twc-pnl-sb-item-icon: 215 27.9% 16.9%;
+  --twc-pnl-sb-item-title: 220.9 39.3% 11%;
+  --twc-pnl-sb-title: 0 6.6% 23.9%;
+  --twc-pnl-table-bg: 240 6.7% 97.1%;
+  --twc-pnl-table-bg-head: 220 13% 91%;
+  --twc-pnl-table-border: 220 13% 91%;
+  --twc-pnl-table-btn: 204 93.8% 93.7%;
+  --twc-pnl-table-btn-hover: 200.6 94.4% 86.1%;
+  --twc-pnl-table-btn-title: 215.4 16.3% 46.9%;
+  --twc-pnl-table-btn-title-hover: 215.3 19.3% 34.5%;
+  --twc-pnl-table-desc: 215.3 19.3% 34.5%;
+  --twc-pnl-table-title: 240 5.3% 26.1%;
+  --twc-pnl-ticket-attach: 225.9 70.7% 40.2%;
+  --twc-pnl-ticket-bg-admin: 0 0% 89.8%;
+  --twc-pnl-ticket-bg-user: 204 100% 97.1%;
+  --twc-pnl-ticket-content: 215 27.9% 16.9%;
+  --twc-pnl-title: 0 6.6% 23.9%;
+  --twc-pnl-wallet-bg: 210 40% 98%;
+  --twc-primary-400: 352.7 85% 58%;
+  --twc-product-bg: 0 0% 100%;
+  --twc-product-discount: 218.2 6.1% 64.9%;
+  --twc-product-price: 218.8 8% 41.8%;
+  --twc-product-title: 240 3.8% 46.1%;
+  --twc-products-cat-bg: 220 12% 95.1%;
+  --twc-products-desc: 215.4 16.3% 46.9%;
+  --twc-products-filter-bg: 0 0% 100%;
+  --twc-products-filter-border: 0 0% 96.1%;
+  --twc-products-filter-border-active: 229.7 93.5% 81.8%;
+  --twc-products-filter-icon: 218.2 6.1% 64.9%;
+  --twc-products-filter-remove: 198.6 88.7% 48.4%;
+  --twc-products-inp-bg: 0 0% 100%;
+  --twc-products-inp-border: 0 0% 89.8%;
+  --twc-products-inp-icon: 0 0% 63.9%;
+  --twc-products-inp-placeholder: 216 3.5% 72.4%;
+  --twc-products-inp-title: 0 6.6% 23.9%;
+  --twc-products-range-color: 186.5 78.8% 46.3%;
+  --twc-products-sort-bg: 60 9.1% 97.8%;
+  --twc-products-sort-title: 215 20.2% 65.1%;
+  --twc-products-switch-active: 172.5 66% 50.4%;
+  --twc-products-switch-bg: 0 0% 100%;
+  --twc-products-switch-disable: 220 13% 91%;
+  --twc-products-title: 240 5.3% 26.1%;
+  --twc-public-page-title: 0 0% 25.1%;
+  --twc-scrollbar-thumb: 210 10.8% 71%;
+  --twc-scrollbar-thumb-hover: 208.2 7.3% 45.7%;
+  --twc-scrollbar-track: 0 0% 91.8%;
+  --twc-search-bg: 0 0% 100%;
+  --twc-search-border-b: 198.6 88.7% 48.4%;
+  --twc-search-icon: 0 0% 63.9%;
+  --twc-search-icon-dark: 0 0% 14.9%;
+  --twc-search-icon-light: 240 5% 64.9%;
+  --twc-search-inp-bg: 210 22.2% 96.5%;
+  --twc-sec-header-desc: 218.8 8% 41.8%;
+  --twc-sec-header-title: 210 29% 24.3%;
+  --twc-secondary-400: 208.7 96.3% 57.1%;
+  --twc-single-btn-title: 207.3 4.8% 44.5%;
+  --twc-single-addtocart-bg: 210 22.2% 96.5%;
+  --twc-single-addtocart-border: 0 0% 89.8%;
+  --twc-single-addtocart-icon: 0 0% 20%;
+  --twc-single-border: 0 0% 96.1%;
+  --twc-single-chart-a-btn: 349.9 76.1% 78.6%;
+  --twc-single-chart-a-btn-border: 349.7 89.2% 60.2%;
+  --twc-single-chart-a-btn-title: 0 0% 100%;
+  --twc-single-chart-btn: 0 0% 100%;
+  --twc-single-chart-btn-border: 0 0% 92.5%;
+  --twc-single-chart-btn-title: 270 9.4% 20.8%;
+  --twc-single-chart-loading: 349.9 76.1% 78.6%;
+  --twc-single-chart-primary: 349.7 89.2% 60.2%;
+  --twc-single-chart-secondary: 349.9 76.1% 78.6%;
+  --twc-single-chart-tooltip-bg: 0 0% 100%;
+  --twc-single-chart-tooltip-desc: 0 0% 38.4%;
+  --twc-single-chart-tooltip-price: 349.7 89.2% 60.2%;
+  --twc-single-chart-tooltip-title: 0 6.6% 23.9%;
+  --twc-single-cms-border: 0 0% 89.8%;
+  --twc-single-cms-desc: 0 0% 38.4%;
+  --twc-single-cms-like: 156.2 71.6% 66.9%;
+  --twc-single-cms-meta: 0 0% 63.9%;
+  --twc-single-cms-offer-bg: 0 0% 100%;
+  --twc-single-cms-offer-title: 0 6.6% 23.9%;
+  --twc-single-cms-rate-bg: 210 22.2% 96.5%;
+  --twc-single-cms-rate-border: 220 13% 91%;
+  --twc-single-cms-rate-border-active: 198.6 88.7% 48.4%;
+  --twc-single-cms-rate-text: 216.9 19.1% 26.7%;
+  --twc-single-cms-rate-text-active: 200.4 98% 39.4%;
+  --twc-single-desc: 0 0% 38.4%;
+  --twc-single-desc-icon: 0 0% 83.1%;
+  --twc-single-features-bg: 0 0% 100%;
+  --twc-single-features-bg-active: 216 9.8% 90%;
+  --twc-single-features-border: 220 13% 91%;
+  --twc-single-gift-bg: 100 31% 94.3%;
+  --twc-single-gift-primary: 100.3 100% 34.1%;
+  --twc-single-gift-secondary: 100.3 100% 34.1%;
+  --twc-single-gift-title: 100.3 100% 34.1%;
+  --twc-single-qns-icon: 208.7 96.3% 57.1%;
+  --twc-single-slider-border: 220 13% 91%;
+  --twc-single-slider-border-active: 208.7 96.3% 57.1%;
+  --twc-single-slider-text: 0 0% 32.2%;
+  --twc-single-tab-border: 0 0% 89.8%;
+  --twc-single-tab-link: 210 22.2% 96.5%;
+  --twc-single-tab-link-hover: 200 5.5% 89.2%;
+  --twc-single-tab-side-border: 199.4 95.5% 73.9%;
+  --twc-single-title: 0 0% 25.1%;
+  --twc-single-tools-chart-title: 221.5 14.9% 34.1%;
+  --twc-single-tools-chart-title-active: 0 0% 100%;
+  --twc-single-tools-chart-title-bg: 210 22.2% 96.5%;
+  --twc-single-tools-chart-title-bg-active: 349.7 89.2% 60.2%;
+  --twc-single-tools-copied: 158.1 64.4% 51.6%;
+  --twc-single-tools-liked: 349.7 89.2% 60.2%;
+  --twc-single-tools-title: 221.5 14.9% 34.1%;
+  --twc-skeleton-primary: 60 4.8% 95.9%;
+  --twc-slider-arrow-bg: 210 4.5% 17.3%;
+  --twc-slider-arrow-icon: 0 0% 100%;
+  --twc-slider-dots-active: 0 0% 100%;
+  --twc-super-market-bg: 151.8 81% 95.9%;
+  --twc-super-market-bg-from: 98.8 48.6% 93.1%;
+  --twc-super-market-bg-to: 0 0% 94.9%;
+  --twc-super-market-btn: 0 0% 100%;
+  --twc-super-market-btn-hover: 142.1 70.6% 45.3%;
+  --twc-super-market-btn-title: 142.1 70.6% 45.3%;
+  --twc-super-market-btn-title-hover: 0 0% 100%;
+  --twc-super-market-icon: 0 0% 64.7%;
+  --twc-super-market-pro-bg: 0 0% 100%;
+  --twc-timer-title: 349.7 89.2% 60.2%;
+  --twc-tooltip-bg: 215.3 19.3% 34.5%;
+  --twc-tooltip-text: 0 0% 100%;
+  --twc-unsubscribe-border: 220 13% 91%;
+  --twc-unsubscribe-desc: 215 13.8% 34.1%;
+  --twc-unsubscribe-title: 240 5.2% 33.9%;
+  --twc-service-main-border: 220 13% 91%;
+}
+
+/* ---- Reference helpers ---- */
+@layer components {
+  .ellipsis-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ellipsis-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .farsi_num {
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  .direction-rtl {
+    direction: rtl !important;
+  }
+
+  .arrow-shadow {
+    box-shadow: 0 5px 10px #00000030;
+  }
+
+  .namad_wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 5px;
+  }
+
+  .namad_wrapper img {
+    object-fit: contain !important;
+    width: 75px !important;
+    max-width: 100% !important;
+    height: 75px !important;
+  }
+
+  .namad_wrapper .namad_wrapper-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    height: 140px;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .guarantee_text {
+    word-break: break-word !important;
+  }
+
+  .footer-copyright::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 32px);
+    border-radius: 30px;
+    background: hsl(var(--twc-footer-copyright-bg) / 1);
+  }
+}
+
+@layer utilities {
+  .modal-bg {
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 8px 32px #1f26875e;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased font-sans;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(var(--c-primary) / 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--twc-scrollbar-track));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--twc-scrollbar-thumb));
+    border-radius: 999px;
+    border: 2px solid hsl(var(--twc-scrollbar-track));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--twc-scrollbar-thumb-hover));
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-line/70 bg-elevated/70 backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  .glass-strong {
+    @apply border border-line bg-elevated/85 backdrop-blur-2xl backdrop-saturate-150;
+  }
+
+  .tech-grid-bg {
+    background-image: linear-gradient(rgb(var(--c-line) / 0.45) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-line) / 0.45) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      120deg,
+      rgb(var(--c-primary)) 0%,
+      rgb(var(--c-accent)) 100%
+    );
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
