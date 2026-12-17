@@ -47,7 +47,7 @@ export function SmartImage({
         showImage
           ? undefined
           : {
-              backgroundImage: `linear-gradient(135deg, ${gradient[0]}26 0%, ${gradient[1]}33 100%)`,
+              backgroundColor: "#F4F8F5",
             }
       }
       role="img"

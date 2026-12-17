@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:brightness-110 active:scale-95 focus-ring dark:text-slate-950"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950"
         >
           <Home className="h-4 w-4" />
           بازگشت به خانه

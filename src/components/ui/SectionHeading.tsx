@@ -28,7 +28,7 @@ export function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-8"
+      className="mb-4 flex flex-wrap items-end justify-between gap-4 md:mb-6"
     >
       <div>
         {eyebrow && (

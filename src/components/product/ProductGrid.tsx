@@ -20,7 +20,7 @@ export function ProductGrid({
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line py-20 text-center"
+        className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line py-12 text-center"
       >
         <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-elevated text-muted">
           <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.5">

@@ -43,16 +43,16 @@
 
 :root {
   --font-vazirmatn: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --c-surface: 255 255 255;
-  --c-elevated: 255 255 255;
+  --c-surface: 247 247 244;
+  --c-elevated: 253 253 251;
   --c-line: 229 229 229;
   --c-ink: 22 22 22;
   --c-muted: 123 131 144;
-  --c-primary: 239 57 79;
-  --c-primary-soft: 40 150 251;
-  --c-accent: 40 150 251;
+  --c-primary: 4 120 87;
+  --c-primary-soft: 16 185 129;
+  --c-accent: 16 185 129;
   --c-deal: 237 25 68;
-  --c-success: 52 211 153;
+  --c-success: 5 150 105;
   color-scheme: light;
 }
 
@@ -114,12 +114,14 @@
   --twc-blog-tag-title: 221.5 14.9% 34.1%;
   --twc-blog-tag-title-hover: 0 0% 100%;
   --twc-blog-title: 0 0% 100%;
-  --twc-body: 0 0% 100%;
+  /* Page canvas — pastel mint green #8DE3A6 (body / html background) */
+  --twc-page: 137.44 60.56% 72.16%;
+  --twc-body: 60 15.8% 96.3%;
   --twc-border: 0 0% 89.8%;
   --twc-breadcrumb-hover: 0 0% 32.2%;
   --twc-breadcrumb-title: 0 0% 45.1%;
-  --twc-btn-bg: 349.7 89.2% 60.2%;
-  --twc-btn-bg-hover: 346.8 77.2% 49.8%;
+  --twc-btn-bg: 162.9 93.5% 24.3%;
+  --twc-btn-bg-hover: 163.1 88.1% 19.8%;
   --twc-btn-cancel-btn: 0 0% 100%;
   --twc-btn-cancel-btn-border: 349.7 89.2% 60.2%;
   --twc-btn-cancel-btn-title: 349.7 89.2% 60.2%;
@@ -201,7 +203,7 @@
   --twc-faq-r-btn-title: 352.7 85% 58%;
   --twc-faq-r-btn-title-hover: 0 0% 100%;
   --twc-faq-title: 240 0.7% 27.3%;
-  --twc-footer-bg: 0 0% 100%;
+  --twc-footer-bg: 60 33.3% 98.8%;
   --twc-footer-copyright-bg: 0 0% 96.5%;
   --twc-footer-copyright-border: 220 13% 91%;
   --twc-footer-copyright-icon: 352.7 85% 58%;
@@ -214,8 +216,8 @@
   --twc-footer-links-link-hover: 217.1 8.6% 52.4%;
   --twc-footer-links-title: 213.3 6.6% 26.9%;
   --twc-footer-namads-bg: 0 0% 100%;
-  --twc-footer-news-letter-btn: 349.7 89.2% 60.2%;
-  --twc-footer-news-letter-btn-hover: 346.8 77.2% 49.8%;
+  --twc-footer-news-letter-btn: 162.9 93.5% 24.3%;
+  --twc-footer-news-letter-btn-hover: 163.1 88.1% 19.8%;
   --twc-footer-news-letter-btn-title: 0 0% 100%;
   --twc-footer-news-letter-btn-title-hover: 0 0% 100%;
   --twc-footer-news-letter-inp-bg: 0 0% 100%;
@@ -228,7 +230,7 @@
   --twc-footer-service-title: 0 0% 8.6%;
   --twc-footer-service-title-hover: 215.4 16.3% 46.9%;
   --twc-header: 0 0% 100%;
-  --twc-home-sec-bg: 0 0% 100%;
+  --twc-home-sec-bg: 60 33.3% 98.8%;
   --twc-home-sec-desc: 218.8 8% 41.8%;
   --twc-home-sec-title: 210 29% 24.3%;
   --twc-incredible-badge: 0 0% 100%;
@@ -350,8 +352,10 @@
   --twc-pnl-ticket-content: 215 27.9% 16.9%;
   --twc-pnl-title: 0 6.6% 23.9%;
   --twc-pnl-wallet-bg: 210 40% 98%;
-  --twc-primary-400: 352.7 85% 58%;
-  --twc-product-bg: 0 0% 100%;
+  --twc-primary-400: 162.9 93.5% 24.3%;
+  --twc-primary-600: 161.4 93.5% 30.4%;
+  --twc-primary-700: 163.1 88.1% 19.8%;
+  --twc-product-bg: 135 22.2% 96.5%;
   --twc-product-discount: 218.2 6.1% 64.9%;
   --twc-product-price: 218.8 8% 41.8%;
   --twc-product-title: 240 3.8% 46.1%;
@@ -386,7 +390,7 @@
   --twc-search-inp-bg: 210 22.2% 96.5%;
   --twc-sec-header-desc: 218.8 8% 41.8%;
   --twc-sec-header-title: 210 29% 24.3%;
-  --twc-secondary-400: 208.7 96.3% 57.1%;
+  --twc-secondary-400: 161.4 93.5% 30.4%;
   --twc-single-btn-title: 207.3 4.8% 44.5%;
   --twc-single-addtocart-bg: 210 22.2% 96.5%;
   --twc-single-addtocart-border: 0 0% 89.8%;
@@ -438,7 +442,7 @@
   --twc-single-tools-chart-title-active: 0 0% 100%;
   --twc-single-tools-chart-title-bg: 210 22.2% 96.5%;
   --twc-single-tools-chart-title-bg-active: 349.7 89.2% 60.2%;
-  --twc-single-tools-copied: 158.1 64.4% 51.6%;
+  --twc-single-tools-copied: 161.4 93.5% 30.4%;
   --twc-single-tools-liked: 349.7 89.2% 60.2%;
   --twc-single-tools-title: 221.5 14.9% 34.1%;
   --twc-skeleton-primary: 60 4.8% 95.9%;
@@ -546,10 +550,12 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: hsl(var(--twc-page));
   }
 
   body {
-    @apply bg-surface text-ink antialiased font-sans;
+    @apply text-ink antialiased font-sans;
+    background-color: hsl(var(--twc-page));
     text-rendering: optimizeLegibility;
   }
 
@@ -614,5 +620,15 @@
 @layer utilities {
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+@keyframes category-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 0 rgb(var(--c-primary) / 0.22);
+  }
+  50% {
+    box-shadow: 0 0 24px 6px rgb(var(--c-primary) / 0.45);
   }
 }

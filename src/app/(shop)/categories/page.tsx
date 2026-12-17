@@ -31,13 +31,13 @@ export default function CategoriesPage() {
         </div>
         <Link
           href="/products"
-          className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:brightness-110 active:scale-95 focus-ring dark:text-slate-950"
+          className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950"
         >
           مشاهده همه محصولات
         </Link>
       </div>
 
-      <CategoryGrid />
+      <CategoryGrid showHeading={false} />
     </div>
   );
 }

@@ -128,7 +128,7 @@ export default function AccountPage() {
 
             <button
               type="submit"
-              className="relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary text-sm font-black text-white shadow-[0_14px_34px_-16px_rgb(var(--c-primary)/0.9)] transition-all hover:brightness-110 active:scale-[0.98] focus-ring dark:text-slate-950"
+              className="relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary text-sm font-black text-white shadow-[0_14px_34px_-16px_rgb(var(--c-primary)/0.9)] transition-all hover:bg-primary-700 active:scale-[0.98] focus-ring dark:text-slate-950"
             >
               <AnimatePresence mode="wait">
                 {submitted ? (

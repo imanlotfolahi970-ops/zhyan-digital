@@ -247,7 +247,7 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={close}
-                  className="group mb-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-base font-black text-white shadow-[0_10px_30px_-12px_rgb(var(--c-primary)/0.8)] transition-all hover:brightness-110 active:scale-[0.98] focus-ring dark:text-slate-950"
+                  className="group mb-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-base font-black text-white shadow-[0_10px_30px_-12px_rgb(var(--c-primary)/0.8)] transition-all hover:bg-primary-700 active:scale-[0.98] focus-ring dark:text-slate-950"
                 >
                   تسویه و پرداخت
                   <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />

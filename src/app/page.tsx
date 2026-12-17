@@ -1,29 +1,39 @@
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { QuickActions } from "@/components/home/QuickActions";
 import { TrustBar } from "@/components/home/TrustBar";
+import { PromoBanner } from "@/components/home/PromoBanner";
 import { DeviceCompatibilityBar } from "@/components/device/DeviceCompatibilityBar";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { FlashDeals } from "@/components/home/FlashDeals";
+import { AllProducts } from "@/components/home/AllProducts";
 import { BestSellers } from "@/components/home/BestSellers";
+import { PromoBanners } from "@/components/home/PromoBanners";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { Headphones, MessageCircle, Phone, Ticket } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="space-y-12 md:space-y-16">
-      <HeroSlider />
+    <div className="space-y-8 bg-page md:space-y-10">
+      <div className="space-y-3">
+        <HeroSlider />
+        <QuickActions />
+      </div>
       <TrustBar />
-      <DeviceCompatibilityBar />
+      <PromoBanner />
       <CategoryGrid />
+      <DeviceCompatibilityBar />
       <FlashDeals />
+      <AllProducts />
+      <PromoBanners />
       <BestSellers />
       <BrandMarquee />
 
       <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border border-line bg-elevated/70 p-6 shadow-card backdrop-blur md:p-10">
+        <section className="relative overflow-hidden rounded-3xl border border-line bg-elevated/70 p-5 shadow-card backdrop-blur md:p-8">
           <div className="tech-grid-bg absolute inset-0 opacity-25" />
 
-          <div className="relative grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+          <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-primary">
                 <Headphones className="h-3.5 w-3.5" />
@@ -64,7 +74,7 @@ export default function HomePage() {
 
               <a
                 href="tel:02191001234"
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-black text-white shadow-[0_14px_34px_-16px_rgb(var(--c-primary)/0.75)] transition-all hover:brightness-110 active:scale-[0.98] focus-ring dark:text-slate-950"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-black text-white shadow-[0_14px_34px_-16px_rgb(var(--c-primary)/0.75)] transition-all hover:bg-primary-700 active:scale-[0.98] focus-ring dark:text-slate-950"
               >
                 <Phone className="h-4 w-4" />
                 تماس مستقیم با کارشناس

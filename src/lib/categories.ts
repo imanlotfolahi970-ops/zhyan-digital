@@ -27,7 +27,7 @@ export const categories: Category[] = [
     title: "لوازم گیمینگ",
     description: "دسته بازی، فن خنک‌کننده و لوازم موبایل گیمرها",
     icon: "gamepad-2",
-    gradient: ["#22c55e", "#14b8a6"],
+    gradient: ["#059669", "#047857"],
   },
   {
     slug: "adapters",

@@ -50,7 +50,7 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.4, delay: Math.min(priority * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
-      className="special_offer-slide relative flex min-h-[162px] flex-col items-center justify-center rounded-0 bg-product-bg p-3 lg:rounded-2xl"
+      className="special_offer-slide relative flex min-h-[162px] flex-col items-center justify-center rounded-0 border border-[#E2ECE5] bg-product-bg p-3 shadow-sm transition-shadow hover:shadow-md lg:rounded-2xl"
     >
       {/* media */}
       <Link
@@ -67,7 +67,7 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
           priority={priority < 4}
           sizes="150px"
           className="h-full w-full"
-          imgClassName="!object-contain"
+          imgClassName="!object-contain p-4"
         />
 
         {!product.inStock && (

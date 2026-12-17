@@ -1,7 +1,7 @@
 "use client";
 
 import { bestSellers } from "@/lib/catalog";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { ProductCard } from "@/components/product/ProductCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function BestSellers() {
@@ -15,7 +15,11 @@ export function BestSellers() {
         description="محصولاتی که بیشترین تعداد فروش و رضایت مشتری را در ماه گذشته داشته‌اند."
         href="/products?sort=bestsellers"
       />
-      <ProductGrid products={items} />
+      <div className="flex gap-3 overflow-x-auto [&>*]:shrink-0">
+        {items.map((product, i) => (
+          <ProductCard key={product.id} product={product} priority={i} />
+        ))}
+      </div>
     </section>
   );
 }

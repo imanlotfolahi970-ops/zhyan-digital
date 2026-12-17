@@ -89,7 +89,7 @@ export default function CheckoutPage() {
         >
           <Link
             href="/products"
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-black text-white transition-all hover:brightness-110 active:scale-95 focus-ring dark:text-slate-950"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-black text-white transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950"
           >
             ادامه خرید
             <ArrowLeft className="h-4 w-4" />
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href="/products"
-          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:brightness-110 focus-ring dark:text-slate-950"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white transition-all hover:bg-primary-700 focus-ring dark:text-slate-950"
         >
           رفتن به فروشگاه
           <ArrowLeft className="h-4 w-4" />
@@ -282,7 +282,7 @@ export default function CheckoutPage() {
               type="submit"
               disabled={submitting}
               whileTap={{ scale: 0.98 }}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-sm font-black text-white shadow-[0_16px_40px_-18px_rgb(var(--c-primary)/0.9)] transition-all hover:brightness-110 disabled:opacity-60 focus-ring dark:text-slate-950"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-sm font-black text-white shadow-[0_16px_40px_-18px_rgb(var(--c-primary)/0.9)] transition-all hover:bg-primary-700 disabled:opacity-60 focus-ring dark:text-slate-950"
             >
               <AnimatePresence mode="wait">
                 {submitting ? (

@@ -404,6 +404,8 @@ const twcFlat: Record<string, string> = {
 const twcNested: Record<string, Record<string, string>> = {
         "primary": {
             "400": "hsl(var(--twc-primary-400) / <alpha-value>)",
+            "600": "hsl(var(--twc-primary-600) / <alpha-value>)",
+            "700": "hsl(var(--twc-primary-700) / <alpha-value>)",
         },
         "secondary": {
             "400": "hsl(var(--twc-secondary-400) / <alpha-value>)",
@@ -431,6 +433,7 @@ const config: Config = {
         ...twcNested,
         /* legacy app tokens (kept so older pages keep working) */
         surface: "hsl(var(--twc-body) / <alpha-value>)",
+        page: "hsl(var(--twc-page) / <alpha-value>)",
         elevated: "hsl(var(--twc-footer-bg) / <alpha-value>)",
         line: "hsl(var(--twc-border) / <alpha-value>)",
         ink: "hsl(var(--twc-footer-service-main-title) / <alpha-value>)",

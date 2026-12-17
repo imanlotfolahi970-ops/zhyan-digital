@@ -241,7 +241,7 @@ export function LiveSearch() {
                         alt={hit.title}
                         category={hit.category}
                         brand=""
-                        className="h-14 w-14 shrink-0 rounded-lg border border-line bg-elevated"
+                        className="h-14 w-14 shrink-0 rounded-lg border border-[#E2ECE5] bg-[#F4F8F5]"
                         sizes="56px"
                       />
                       <span className="min-w-0 flex-1">

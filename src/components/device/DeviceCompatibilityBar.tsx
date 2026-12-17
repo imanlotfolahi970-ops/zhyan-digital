@@ -20,7 +20,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
     <section
       className={cn(
         "relative overflow-hidden rounded-3xl border border-line bg-elevated/70 backdrop-blur",
-        compact ? "p-5 md:p-6" : "p-6 md:p-8",
+        compact ? "p-4 md:p-5" : "p-5 md:p-6",
       )}
     >
       <div className="tech-grid-bg absolute inset-0 opacity-25" />
@@ -59,7 +59,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
         </div>
 
         {/* brands */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {deviceBrands.map((b) => (
             <motion.button
               key={b.id}
@@ -114,10 +114,10 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
           )}
         </AnimatePresence>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <Link
             href={model ? `/products?device=${model.id}` : "/products"}
-            className="group inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white shadow-[0_12px_30px_-14px_rgb(var(--c-primary)/0.9)] transition-all hover:brightness-110 active:scale-95 focus-ring dark:text-slate-950"
+            className="group inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white shadow-[0_12px_30px_-14px_rgb(var(--c-primary)/0.9)] transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950"
           >
             {model ? `مشاهده لوازم ${model.name}` : "مشاهده همه محصولات"}
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
