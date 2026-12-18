@@ -9,6 +9,8 @@ import { AllProducts } from "@/components/home/AllProducts";
 import { BestSellers } from "@/components/home/BestSellers";
 import { PromoBanners } from "@/components/home/PromoBanners";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { FreeShippingBanner } from "@/components/home/FreeShippingBanner";
+import { LatestArticles } from "@/components/home/LatestArticles";
 import { Reveal } from "@/components/ui/Reveal";
 import { Headphones, MessageCircle, Phone, Ticket } from "lucide-react";
 
@@ -28,6 +30,7 @@ export default function HomePage() {
       <PromoBanners />
       <BestSellers />
       <BrandMarquee />
+      <FreeShippingBanner />
 
       <Reveal>
         <section className="relative overflow-hidden rounded-3xl border border-line bg-elevated/70 p-5 shadow-card backdrop-blur md:p-8">
@@ -104,6 +107,8 @@ export default function HomePage() {
           </div>
         </section>
       </Reveal>
+
+      <LatestArticles />
     </div>
   );
 }
