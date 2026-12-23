@@ -15,7 +15,7 @@ export function BestSellers() {
         description="محصولاتی که بیشترین تعداد فروش و رضایت مشتری را در ماه گذشته داشته‌اند."
         href="/products?sort=bestsellers"
       />
-      <div className="flex gap-3 overflow-x-auto [&>*]:shrink-0">
+      <div className="grid grid-cols-2 gap-2.5 md:flex md:gap-3 md:overflow-x-auto [&>*]:shrink-0">
         {items.map((product, i) => (
           <ProductCard key={product.id} product={product} priority={i} />
         ))}

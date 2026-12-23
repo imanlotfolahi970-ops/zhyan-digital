@@ -33,17 +33,17 @@ export function CategoryGrid({ showHeading = true }: CategoryGridProps) {
         </h2>
       )}
 
-      <div className="mt-8 flex w-full items-center gap-2 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-x-hidden md:px-6 md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-6 flex w-full items-center gap-2 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:mt-8 md:flex-wrap md:justify-center md:overflow-x-hidden md:px-6 md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
         {tiles.map((tile, i) => (
           <Link
             key={tile.label}
             href={`/products?category=${tile.slug}`}
             title={tile.label}
-            className="group inline-block h-40 max-w-[143px] flex-1 rounded-2xl px-4 focus-ring"
+            className="group inline-block h-32 max-w-[143px] flex-1 rounded-2xl px-1.5 focus-ring sm:h-40 sm:px-4"
           >
             <div className="flex w-full flex-col items-center">
               <div
-                className="relative h-[100px] w-[100px] rounded-[28px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 animate-[category-glow-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none"
+                className="relative h-16 w-16 rounded-2xl transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 animate-[category-glow-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none sm:h-[100px] sm:w-[100px] sm:rounded-[28px]"
                 style={{ animationDelay: `${i * 0.35}s` }}
               >
                 <Image
@@ -52,10 +52,10 @@ export function CategoryGrid({ showHeading = true }: CategoryGridProps) {
                   width={100}
                   height={100}
                   unoptimized
-                  className="absolute inset-0 h-full w-full rounded-[28px] object-cover"
+                  className="absolute inset-0 h-full w-full rounded-2xl object-cover sm:rounded-[28px]"
                 />
               </div>
-              <p className="mt-2 line-clamp-2 px-2 text-center text-sm font-medium leading-snug text-ink/90 transition-colors duration-300 group-hover:text-primary">
+              <p className="mt-1.5 line-clamp-2 px-1 text-center text-xs font-medium leading-snug text-ink/90 transition-colors duration-300 group-hover:text-primary sm:mt-2 sm:px-2 sm:text-sm">
                 {tile.label}
               </p>
             </div>

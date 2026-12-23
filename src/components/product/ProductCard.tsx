@@ -50,12 +50,12 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.4, delay: Math.min(priority * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
-      className="special_offer-slide relative flex min-h-[162px] flex-col items-center justify-center rounded-0 border border-[#E2ECE5] bg-product-bg p-3 shadow-sm transition-shadow hover:shadow-md lg:rounded-2xl"
+      className="special_offer-slide relative flex min-h-[162px] flex-col items-center justify-center rounded-0 border border-[#E2ECE5] bg-product-bg p-2.5 shadow-sm transition-shadow hover:shadow-md sm:p-3 lg:rounded-2xl"
     >
       {/* media */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative block h-[150px] w-[150px] bg-product-bg focus-ring"
+        className="relative block h-28 w-28 bg-product-bg focus-ring sm:h-[150px] sm:w-[150px]"
         aria-label={product.title}
       >
         <SmartImage
@@ -65,9 +65,9 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
           brand={product.brand}
           fill
           priority={priority < 4}
-          sizes="150px"
+          sizes="(max-width: 639px) 112px, 150px"
           className="h-full w-full"
-          imgClassName="!object-contain p-4"
+          imgClassName="!object-contain p-3 sm:p-4"
         />
 
         {!product.inStock && (
@@ -91,12 +91,12 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
         <div className="min-h-[44px]">
           <div className="flex items-center justify-end lg:justify-between">
             {percent != null && (
-              <span className="whitespace-nowrap rounded-3xl bg-badge-bg px-1.5 py-0.5 text-xs font-semibold text-badge-title max-[1023px]:absolute max-[1023px]:left-[6px] max-[1023px]:top-[139px]">
+              <span className="whitespace-nowrap rounded-3xl bg-badge-bg px-1.5 py-0.5 text-xs font-semibold text-badge-title max-[1023px]:absolute max-[1023px]:left-[6px] max-[639.98px]:top-[100px] sm:top-[139px]">
                 {percent}%
               </span>
             )}
             <div className="flex items-center justify-center">
-              <span className="flex items-center gap-1 text-sm text-product-price lg:text-base">
+              <span className="flex items-center gap-1 text-[13px] text-product-price sm:text-sm lg:text-base">
                 <span>{formatPrice(product.price)}</span>
                 <span>تومان</span>
               </span>
@@ -104,7 +104,7 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
           </div>
 
           {product.originalPrice != null && product.originalPrice > product.price && (
-            <div className="last_price flex justify-end text-sm text-product-discount line-through">
+            <div className="last_price flex justify-end text-[13px] text-product-discount line-through sm:text-sm">
               {formatPrice(product.originalPrice)}
             </div>
           )}
