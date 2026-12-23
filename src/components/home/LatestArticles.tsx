@@ -40,7 +40,7 @@ const articles: Article[] = [
 export function LatestArticles() {
   return (
     <Reveal>
-      <section aria-label="آخرین مقالات وبلاگ">
+      <section aria-label="آخرین مقالات وبلاگ" className="px-4 md:px-6 lg:px-0">
         <SectionHeading
           title="آخرین مقالات وبلاگ"
           href="https://zhyandigital.ir/blog"

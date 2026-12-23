@@ -7,7 +7,7 @@ const BLUR_DATA_URL =
 
 export function PromoBanner() {
   return (
-    <Reveal>
+    <Reveal className="px-4 md:px-6 lg:px-0">
       <Link
         href="/products?sort=bestsellers"
         title="پرفروش‌های بازار"

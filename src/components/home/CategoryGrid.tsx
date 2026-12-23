@@ -33,7 +33,7 @@ export function CategoryGrid({ showHeading = true }: CategoryGridProps) {
         </h2>
       )}
 
-      <div className="mt-8 flex w-full items-center gap-2 overflow-x-auto pb-2.5 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-x-hidden md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-8 flex w-full items-center gap-2 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-x-hidden md:px-6 md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
         {tiles.map((tile, i) => (
           <Link
             key={tile.label}

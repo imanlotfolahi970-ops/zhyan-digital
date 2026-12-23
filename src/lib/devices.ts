@@ -41,16 +41,6 @@ export const deviceBrands: DeviceBrand[] = [
       { id: "xiaomi-poco-x6", name: "Poco X6 Pro" },
     ],
   },
-  {
-    id: "huawei",
-    name: "هوآوی",
-    models: [
-      { id: "huawei-p40", name: "P40 Pro" },
-      { id: "huawei-p50", name: "P50 Pro" },
-      { id: "huawei-nova-8", name: "Nova 8i" },
-      { id: "huawei-nova-9", name: "Nova 9" },
-    ],
-  },
 ];
 
 export const brandMap = new Map(deviceBrands.map((b) => [b.id, b]));

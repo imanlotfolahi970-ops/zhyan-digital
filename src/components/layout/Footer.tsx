@@ -193,25 +193,10 @@ export function Footer() {
       </section>
 
       <section className="container footer-copyright relative grid grid-cols-6 xl:px-8">
-        <div className="order-2 col-span-full xl:order-1 xl:col-span-4">
-          <div className="group relative mt-3 mb-4 flex h-16 max-h-16 items-center overflow-y-hidden rounded-[30px] px-4 text-[13px] font-normal text-footer-copyright-title max-[1279px]:bg-footer-copyright-bg xl:top-[-5px] xl:mb-0 xl:mt-0 xl:rounded-none xl:px-0">
-            <div className="flex h-full w-full items-center">
-              <span className="block select-none text-footer-copyright-title transition-all duration-300">
-                <p>
-                  ساخته شده با{" "}
-                  <a
-                    href="https://mihanshop.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="text-footer-copyright-title"
-                  >
-                    فروشگاه ساز میهن شاپ
-                  </a>
-                </p>
-              </span>
-            </div>
-          </div>
-        </div>
+        <div
+          aria-hidden="true"
+          className="order-2 col-span-full xl:order-1 xl:col-span-4"
+        />
 
         <div className="order-1 col-span-full xl:order-2 xl:col-span-2">
           <div className="group relative xl:top-[-17px]">

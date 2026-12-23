@@ -1,4 +1,5 @@
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { Stories } from "@/components/home/Stories";
 import { QuickActions } from "@/components/home/QuickActions";
 import { TrustBar } from "@/components/home/TrustBar";
 import { PromoBanner } from "@/components/home/PromoBanner";
@@ -19,6 +20,7 @@ export default function HomePage() {
     <div className="space-y-8 bg-page md:space-y-10">
       <div className="space-y-3">
         <HeroSlider />
+        <Stories />
         <QuickActions />
       </div>
       <TrustBar />
@@ -33,7 +35,7 @@ export default function HomePage() {
       <FreeShippingBanner />
 
       <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border border-line bg-elevated/70 p-5 shadow-card backdrop-blur md:p-8">
+        <section className="relative mx-4 overflow-hidden rounded-3xl border border-line bg-elevated/70 p-5 shadow-card backdrop-blur md:mx-6 md:p-8 lg:mx-0">
           <div className="tech-grid-bg absolute inset-0 opacity-25" />
 
           <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
@@ -67,7 +69,7 @@ export default function HomePage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold text-muted">پشتیبانی فروش</p>
-                  <p className="truncate text-sm font-black">۰۲۱-۹۱۰۰۱۲۳۴</p>
+                  <p className="truncate text-sm font-black">09386596355</p>
                 </div>
                 <span className="mr-auto flex shrink-0 items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[10px] font-black text-success">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
@@ -76,7 +78,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href="tel:02191001234"
+                href="tel:09386596355"
                 className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-black text-white shadow-[0_14px_34px_-16px_rgb(var(--c-primary)/0.75)] transition-all hover:bg-primary-700 active:scale-[0.98] focus-ring dark:text-slate-950"
               >
                 <Phone className="h-4 w-4" />

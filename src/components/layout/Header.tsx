@@ -20,8 +20,8 @@ export function Header() {
   const setSearchOpen = useUi((s) => s.setSearchOpen);
 
   return (
-    <header id="AppHeader" className="relative sticky top-0 z-30 bg-header lg:z-40">
-      <div className="relative z-10 bg-header shadow lg:shadow-none">
+    <header id="AppHeader" className="sticky top-0 z-30 bg-header lg:static lg:z-40">
+      <div className="relative z-10 bg-header shadow-[0_1px_2px_rgb(0_0_0/0.06),0_10px_24px_-18px_rgb(0_0_0/0.45)]">
         <div className="container mx-auto bg-header px-2">
           <div className="grid grid-cols-4 gap-3">
             <div className="col-span-3">
@@ -39,19 +39,19 @@ export function Header() {
                   </Link>
                 </div>
 
-                <div className="relative z-20 w-full rounded-xl bg-search-inp-bg leading-9 rtl:ml-3 ltr:mr-3 lg:w-[600px]">
+                <div className="relative z-20 w-full leading-9 rtl:ml-3 ltr:mr-3 lg:w-[600px]">
                   <button
                     type="button"
                     onClick={() => setSearchOpen(true)}
                     aria-label="جستجوی محصولات"
-                    className="flex h-11 grow items-center justify-between px-2 text-right lg:px-4"
+                    className="flex h-11 w-full grow items-center justify-between rounded-xl border border-line bg-white px-2 text-right shadow-[0_1px_2px_rgb(0_0_0/0.04),0_6px_16px_-10px_rgb(0_0_0/0.25)] transition-colors duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 lg:px-4"
                   >
                     <span className="pointer flex">
-                      <SearchIcon className="text-xl text-search-icon" />
+                      <SearchIcon className="text-xl text-primary" />
                     </span>
                     <span className="grow text-ellipsis rtl:pr-2 ltr:pl-2 lg:rtl:pr-2 lg:ltr:pl-2">
                       <span className="flex py-2 text-sm font-normal text-search-icon">
-                        جستجو
+                        جستجو در محصولات...
                       </span>
                     </span>
                   </button>

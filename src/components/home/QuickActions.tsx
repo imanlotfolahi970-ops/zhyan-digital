@@ -8,8 +8,7 @@ interface QuickAction {
 }
 
 const actions: QuickAction[] = [
-  { label: "خرید اقساطی", href: "/products", image: "/img/qn-installment.jpg" },
-  { label: "خرید عمده", href: "/products", image: "/img/qn-wholesale.jpg" },
+  { label: "خرید مطمئن", href: "/products", image: "/img/qn-wholesale.jpg" },
   { label: "کارت هدیه", href: "/products", image: "/img/qn-giftcard.jpg" },
   { label: "کلاب", href: "/account", image: "/img/qn-club.jpg" },
   { label: "وبلاگ", href: "#", image: "/img/qn-blog.jpg" },
@@ -19,8 +18,8 @@ const actions: QuickAction[] = [
 
 export function QuickActions() {
   return (
-    <nav aria-label="دسترسی سریع">
-      <ul className="grid grid-cols-4 gap-2.5 sm:grid-cols-7 sm:gap-3">
+    <nav aria-label="دسترسی سریع" className="px-4 md:px-6 lg:px-0">
+      <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
         {actions.map((action) => (
           <li key={action.label}>
             <Link
@@ -33,7 +32,7 @@ export function QuickActions() {
                   src={action.image}
                   alt={action.label}
                   fill
-                  sizes="(max-width: 640px) 25vw, 12vw"
+                  sizes="(max-width: 640px) 33vw, 16vw"
                   className="object-cover"
                 />
               </span>

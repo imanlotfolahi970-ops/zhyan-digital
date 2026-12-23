@@ -19,7 +19,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-line bg-elevated/70 backdrop-blur",
+        "relative overflow-hidden rounded-3xl border border-line bg-elevated/70 backdrop-blur mx-4 md:mx-6 lg:mx-0",
         compact ? "p-4 md:p-5" : "p-5 md:p-6",
       )}
     >

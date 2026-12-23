@@ -5,7 +5,7 @@ const features = [
   {
     icon: Truck,
     title: "ارسال سریع",
-    description: "تحویل کمتر از ۲۴ ساعت در تهران، ۲ روزه در شهرستان",
+    description: "تحویل ۲ تا ۴ روزه به سراسر کشور",
   },
   {
     icon: ShieldCheck,
@@ -15,7 +15,7 @@ const features = [
   {
     icon: BadgeCheck,
     title: "تضمین اصالت",
-    description: "کالای اصل و پلمپ با قابلیت استعلام بارکد",
+    description: "کالای اصل و اورجینال با ضمانت ژیان",
   },
   {
     icon: Headphones,
@@ -26,7 +26,7 @@ const features = [
 
 export function TrustBar() {
   return (
-    <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <section className="grid grid-cols-2 gap-3 px-4 md:px-6 lg:grid-cols-4 lg:px-0">
       {features.map((f, i) => (
         <Reveal key={f.title} delay={i * 0.07}>
           <div className="group flex h-full items-start gap-3 rounded-2xl border border-line bg-elevated p-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">

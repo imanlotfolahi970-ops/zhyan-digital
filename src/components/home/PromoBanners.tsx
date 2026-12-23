@@ -41,7 +41,7 @@ export function PromoBanners() {
     <Reveal>
       <section
         aria-label="پیشنهاد‌ها و دسته‌بندی‌ها"
-        className="grid min-w-0 grid-cols-1 gap-4 overflow-x-clip md:grid-cols-2 md:gap-6"
+        className="grid min-w-0 grid-cols-1 gap-4 overflow-x-clip px-4 md:grid-cols-2 md:gap-6 md:px-6 lg:px-0"
       >
         {banners.map((banner) => (
           <Link
