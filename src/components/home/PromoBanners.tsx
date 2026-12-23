@@ -49,14 +49,14 @@ export function PromoBanners() {
             href={banner.href}
             title={banner.title}
             aria-label={banner.title}
-            className="group relative block aspect-[21/10] min-w-0 overflow-hidden rounded-2xl shadow-lg transition-shadow duration-300 ease-out hover:shadow-xl focus-ring sm:aspect-[1918/820] md:rounded-3xl"
+            className="group relative block aspect-[1918/820] min-w-0 overflow-hidden rounded-2xl shadow-lg transition-shadow duration-300 ease-out hover:shadow-xl focus-ring md:rounded-3xl"
           >
             <Image
               src={banner.src}
               alt={banner.alt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-[40%_50%] transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:object-center"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           </Link>
         ))}
