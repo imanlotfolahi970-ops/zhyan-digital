@@ -33,34 +33,65 @@ export function CategoryGrid({ showHeading = true }: CategoryGridProps) {
         </h2>
       )}
 
-      <div className="mt-8 flex w-full items-center gap-2 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-x-hidden md:px-6 md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
-        {tiles.map((tile, i) => (
-          <Link
-            key={tile.label}
-            href={`/products?category=${tile.slug}`}
-            title={tile.label}
-            className="group inline-block h-40 max-w-[143px] flex-1 rounded-2xl px-4 focus-ring"
-          >
-            <div className="flex w-full flex-col items-center">
-              <div
-                className="relative h-[100px] w-[100px] rounded-[28px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 animate-[category-glow-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none"
-                style={{ animationDelay: `${i * 0.35}s` }}
-              >
-                <Image
-                  src={tile.image}
-                  alt=""
-                  width={100}
-                  height={100}
-                  unoptimized
-                  className="absolute inset-0 h-full w-full rounded-[28px] object-cover"
-                />
+      <div className="mt-8 flex w-full flex-col items-start gap-2 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:flex-row sm:items-center md:flex-wrap md:justify-center md:overflow-x-hidden md:px-6 md:pb-0 lg:px-[45px] [&::-webkit-scrollbar]:hidden">
+        <div className="flex w-max gap-2 sm:contents">
+          {tiles.slice(0, 4).map((tile, i) => (
+            <Link
+              key={tile.label}
+              href={`/products?category=${tile.slug}`}
+              title={tile.label}
+              className="group inline-block h-auto w-[calc(25vw_-_18px)] max-w-[143px] flex-none rounded-2xl px-1 focus-ring sm:h-40 sm:flex-1 sm:px-4"
+            >
+              <div className="flex w-full flex-col items-center">
+                <div
+                  className="relative h-14 w-14 rounded-xl transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 animate-[category-glow-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none sm:h-[100px] sm:w-[100px] sm:rounded-[28px]"
+                  style={{ animationDelay: `${i * 0.35}s` }}
+                >
+                  <Image
+                    src={tile.image}
+                    alt=""
+                    width={100}
+                    height={100}
+                    unoptimized
+                    className="absolute inset-0 h-full w-full rounded-xl object-cover sm:rounded-[28px]"
+                  />
+                </div>
+                <p className="mt-1.5 line-clamp-2 px-0 text-center text-xs font-medium leading-snug text-ink/90 transition-colors duration-300 group-hover:text-primary sm:mt-2 sm:px-2 sm:text-sm">
+                  {tile.label}
+                </p>
               </div>
-              <p className="mt-2 line-clamp-2 px-2 text-center text-sm font-medium leading-snug text-ink/90 transition-colors duration-300 group-hover:text-primary">
-                {tile.label}
-              </p>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+        </div>
+        <div className="flex w-max gap-2 sm:contents">
+          {tiles.slice(4).map((tile, i) => (
+            <Link
+              key={tile.label}
+              href={`/products?category=${tile.slug}`}
+              title={tile.label}
+              className="group inline-block h-auto w-[calc(25vw_-_18px)] max-w-[143px] flex-none rounded-2xl px-1 focus-ring sm:h-40 sm:flex-1 sm:px-4"
+            >
+              <div className="flex w-full flex-col items-center">
+                <div
+                  className="relative h-14 w-14 rounded-xl transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 animate-[category-glow-pulse_3s_ease-in-out_infinite] motion-reduce:animate-none sm:h-[100px] sm:w-[100px] sm:rounded-[28px]"
+                  style={{ animationDelay: `${(i + 4) * 0.35}s` }}
+                >
+                  <Image
+                    src={tile.image}
+                    alt=""
+                    width={100}
+                    height={100}
+                    unoptimized
+                    className="absolute inset-0 h-full w-full rounded-xl object-cover sm:rounded-[28px]"
+                  />
+                </div>
+                <p className="mt-1.5 line-clamp-2 px-0 text-center text-xs font-medium leading-snug text-ink/90 transition-colors duration-300 group-hover:text-primary sm:mt-2 sm:px-2 sm:text-sm">
+                  {tile.label}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

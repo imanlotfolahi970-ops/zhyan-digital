@@ -34,7 +34,7 @@ export function FlashDeals() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="special_offer-wrapper relative min-h-[320px] rounded-[36px] bg-incredible-bg pt-[35px] pr-[280px] pb-[35px] pl-[44px] max-[1023px]:rounded-none max-[1023px]:pt-[28px] max-[1023px]:pr-[25px] max-[1023px]:pb-[25px] max-[1023px]:pl-0"
+        className="special_offer-wrapper relative min-h-[320px] rounded-[36px] bg-incredible-bg pt-[35px] pr-[280px] pb-[35px] pl-[44px] max-[1023px]:rounded-none max-[1023px]:pt-[28px] max-[1023px]:pr-[25px] max-[1023px]:pb-[25px] max-[1023px]:pl-0 max-[639px]:[&.special\_offer-wrapper]:min-h-0 max-[639px]:[&.special\_offer-wrapper]:pt-[20px] max-[639px]:[&.special\_offer-wrapper]:pb-[18px] max-[639px]:[&.special\_offer-wrapper]:pr-[16px]"
       >
         {/* title box */}
         <div className="special_offer-box absolute top-[7px] right-0 flex w-[275px] rounded-[40px] bg-incredible-bg p-[30px] max-[1023px]:relative max-[1023px]:top-0 max-[1023px]:w-full max-[1023px]:p-0 lg:flex-col lg:items-center lg:justify-center lg:h-[320px]">
@@ -121,11 +121,11 @@ export function FlashDeals() {
 
         {/* products */}
         <div className="relative">
-          <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-[1023px]:pl-[20px]">
+          <div className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-[1023px]:pl-[20px] max-[639px]:[&_.special\_offer-slide]:p-1 max-[639px]:[&_.special\_offer-slide>a]:h-[64px] max-[639px]:[&_.special\_offer-slide>a]:w-[64px] max-[639px]:[&_.special\_offer-slide_img]:p-1.5 max-[639px]:[&_.product-name]:mb-1 max-[639px]:[&_.product-name]:h-[42px] max-[639px]:[&_.product-name]:!leading-[14px] max-[639px]:[&_.product-name]:text-[11px] max-[639px]:[&_.product-name]:line-clamp-3 max-[639px]:[&_.text-product-price]:text-[11px] max-[639px]:[&_.text-product-discount]:text-[10px] max-[639px]:[&_.special\_offer-slide_.text-badge-title]:top-[42px] max-[639px]:[&_.special\_offer-slide>button]:h-7 max-[639px]:[&_.special\_offer-slide>button]:mt-1 max-[639px]:[&_.farsi\_num>div]:min-h-[32px]">
             {items.slice(0, 6).map((product, i) => (
               <div
                 key={product.id}
-                className="ml-[3px] w-[229px] shrink-0 min-[400px]:w-[270px] min-[560px]:w-[152px] min-[768px]:w-[218px] min-[1023px]:w-[206px] min-[1279px]:w-[188px]"
+                className="ml-[3px] w-[calc((100%_+_12.5px)/3)] shrink-0 min-[640px]:w-[152px] min-[768px]:w-[218px] min-[1023px]:w-[206px] min-[1279px]:w-[188px]"
               >
                 <ProductCard product={product} priority={i} />
               </div>

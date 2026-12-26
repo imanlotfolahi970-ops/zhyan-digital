@@ -12,7 +12,7 @@ export function PromoBanner() {
         href="/products?sort=bestsellers"
         title="پرفروش‌های بازار"
         aria-label="پرفروش‌های بازار"
-        className="group relative block aspect-[1918/442] overflow-hidden rounded-3xl shadow-xl transition-all duration-300 ease-out hover:scale-[1.01] hover:brightness-105 focus-ring"
+        className="group relative block aspect-[3/1] overflow-hidden rounded-3xl shadow-xl transition-all duration-300 ease-out hover:scale-[1.01] hover:brightness-105 focus-ring sm:aspect-[1918/442]"
       >
         <Image
           src="/img/promo-bestsellers.jpg"

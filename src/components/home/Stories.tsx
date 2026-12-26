@@ -24,7 +24,7 @@ export const stories: Story[] = [
 
 function StoryRing({ story }: { story: Story }) {
   return (
-    <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 via-lime-400 to-yellow-400 p-[3px] shadow-sm">
+    <span className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 via-lime-400 to-yellow-400 p-[3px] shadow-sm sm:h-[72px] sm:w-[72px]">
       <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-white/70 bg-surface">
         {story.image ? (
           <Image
@@ -68,14 +68,14 @@ export function Stories() {
   return (
     <section aria-label="استوری‌های فروشگاه" className="px-4 md:px-6">
       <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6">
-        <ul className="flex w-max gap-4 md:w-full md:justify-center md:gap-8 lg:gap-12">
+        <ul className="flex w-max gap-2.5 sm:gap-4 md:w-full md:justify-center md:gap-8 lg:gap-12">
           {stories.map((s, i) => (
             <li key={s.id}>
               <button
                 type="button"
                 onClick={() => setActive(i)}
                 aria-label={s.title}
-                className="group flex w-[80px] flex-col items-center gap-2 rounded-2xl focus-ring"
+                className="group flex w-[64px] flex-col items-center gap-1.5 rounded-2xl focus-ring sm:w-[80px] sm:gap-2"
               >
                 <span className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-105">
                   <StoryRing story={s} />

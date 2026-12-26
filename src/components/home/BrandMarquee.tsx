@@ -109,7 +109,7 @@ function BrandCard({ brand }: { brand: Brand }) {
     <Link
       href={`/products?q=${encodeURIComponent(brand.query)}`}
       aria-label={brand.name}
-      className="flex h-[92px] w-[136px] shrink-0 snap-start items-center justify-center rounded-2xl border border-line bg-white px-4 py-3 text-zinc-700 shadow-card transition-colors duration-200 hover:border-primary/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:h-[100px] sm:w-[156px]"
+      className="flex h-[80px] w-[100px] shrink-0 snap-start items-center justify-center rounded-2xl border border-line bg-white px-2 py-2 text-zinc-700 shadow-card transition-colors duration-200 hover:border-primary/40 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:h-[100px] sm:w-[156px] sm:px-4 sm:py-3"
     >
       {brand.logo}
     </Link>
@@ -119,20 +119,20 @@ function BrandCard({ brand }: { brand: Brand }) {
 export function BrandMarquee() {
   return (
     <section aria-labelledby="brands-title" className="px-4 md:px-6">
-      <div className="mb-4 md:mb-5">
+      <div className="mb-3 sm:mb-4 md:mb-5">
         <h2
           id="brands-title"
           className="text-xl font-extrabold tracking-tight md:text-2xl"
         >
           برندهای فروشگاه
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+        <p className="mt-1 text-sm leading-relaxed text-muted sm:mt-1.5">
           پشتیبانی و تضمین اصالت برترین برندهای دیجیتال
         </p>
       </div>
 
       <div className="no-scrollbar -mx-4 snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-4 pb-1 md:-mx-6 md:px-6">
-        <div className="flex w-max gap-3">
+        <div className="flex w-max gap-1.5 sm:gap-3">
           {brands.map((brand) => (
             <BrandCard key={brand.name} brand={brand} />
           ))}

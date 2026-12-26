@@ -20,22 +20,22 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
     <section
       className={cn(
         "relative overflow-hidden rounded-3xl border border-line bg-elevated/70 backdrop-blur mx-4 md:mx-6 lg:mx-0",
-        compact ? "p-4 md:p-5" : "p-5 md:p-6",
+        compact ? "p-4 md:p-5" : "p-3 sm:p-5 md:p-6",
       )}
     >
       <div className="tech-grid-bg absolute inset-0 opacity-25" />
 
       <div className="relative">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary sm:px-3 sm:py-1">
               <Smartphone className="h-3.5 w-3.5" />
               فیلتر سازگاری دستگاه
             </span>
-            <h2 className="mt-3 text-lg font-extrabold leading-snug md:text-xl">
+            <h2 className="mt-2 text-base font-extrabold leading-snug sm:mt-3 sm:text-lg md:text-xl">
               لوازم جانبی سازگار با گوشی <span className="text-gradient">خودت</span> را پیدا کن
             </h2>
-            <p className="mt-1.5 max-w-lg text-sm text-muted">
+            <p className="mt-1 max-w-lg text-xs leading-tight text-muted sm:mt-1.5 sm:text-sm sm:leading-[1.25rem]">
               برند و مدل دستگاهت را انتخاب کن؛ فقط محصولاتی نمایش داده می‌شود که واقعاً با
               آن سازگارند.
             </p>
@@ -59,7 +59,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
         </div>
 
         {/* brands */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
           {deviceBrands.map((b) => (
             <motion.button
               key={b.id}
@@ -67,7 +67,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
               whileTap={{ scale: 0.95 }}
               onClick={() => setBrand(brandId === b.id ? null : b.id)}
               className={cn(
-                "rounded-xl border px-4 py-2.5 text-sm font-bold transition-all focus-ring",
+                "rounded-xl border px-3 py-1.5 text-sm font-bold transition-all focus-ring sm:px-4 sm:py-2.5",
                 brandId === b.id
                   ? "border-primary bg-primary text-white shadow-card dark:text-slate-950"
                   : "border-line bg-elevated/70 text-ink hover:border-primary/50 hover:text-primary",
@@ -89,7 +89,7 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
                 {brand.models.map((m) => (
                   <motion.button
                     key={m.id}
@@ -114,10 +114,10 @@ export function DeviceCompatibilityBar({ compact = false }: { compact?: boolean 
           )}
         </AnimatePresence>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
           <Link
             href={model ? `/products?device=${model.id}` : "/products"}
-            className="group inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-black text-white shadow-[0_12px_30px_-14px_rgb(var(--c-primary)/0.9)] transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950"
+            className="group inline-flex h-9 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-black text-white shadow-[0_12px_30px_-14px_rgb(var(--c-primary)/0.9)] transition-all hover:bg-primary-700 active:scale-95 focus-ring dark:text-slate-950 sm:h-11 sm:px-5"
           >
             {model ? `مشاهده لوازم ${model.name}` : "مشاهده همه محصولات"}
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />

@@ -19,15 +19,15 @@ const actions: QuickAction[] = [
 export function QuickActions() {
   return (
     <nav aria-label="دسترسی سریع" className="px-4 md:px-6 lg:px-0">
-      <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
+      <ul className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-3">
         {actions.map((action) => (
           <li key={action.label}>
             <Link
               href={action.href}
               title={action.label}
-              className="group flex flex-col items-center gap-2 rounded-2xl border border-white/70 bg-white/85 px-2 py-3 shadow-md shadow-emerald-950/5 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-white/95 hover:shadow-lg hover:shadow-emerald-900/10 focus-ring"
+              className="group flex flex-col items-center gap-1 rounded-xl border border-white/70 bg-white/85 px-1 py-1.5 shadow-md shadow-emerald-950/5 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-white/95 hover:shadow-lg hover:shadow-emerald-900/10 focus-ring sm:gap-2 sm:rounded-2xl sm:px-2 sm:py-3"
             >
-              <span className="relative block aspect-square w-full max-w-[80px] overflow-hidden rounded-xl">
+              <span className="relative block aspect-square w-full max-w-[42px] overflow-hidden rounded-lg sm:max-w-[80px] sm:rounded-xl">
                 <Image
                   src={action.image}
                   alt={action.label}
