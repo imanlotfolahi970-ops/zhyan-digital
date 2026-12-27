@@ -37,6 +37,11 @@ export interface Category {
   gradient: [string, string];
 }
 
+export interface ProductColor {
+  title: string;
+  hex: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -52,6 +57,7 @@ export interface Product {
   soldCount: number;
   badges: ProductBadge[];
   images: string[];
+  colors?: ProductColor[];
   shortDescription: string;
   description: string[];
   specs: Specs;

@@ -43,6 +43,7 @@ export const products: Product[] = [
     soldCount: 310,
     badges: ["original", "warranty"],
     images: ["/images/products/product-46.jpg"],
+    colors: [{ title: "سفید", hex: "#F1F5F9" }, { title: "مشکی", hex: "#111827" }],
     shortDescription:
       "کابل اصل سامسونگ با روکش TPE مقاوم، پشتیبانی از شارژ سریع ۲۵ وات و انتقال داده تا ۴۸۰ مگابیت بر ثانیه.",
     description: [
@@ -97,6 +98,7 @@ export const products: Product[] = [
     soldCount: 540,
     badges: ["original", "warranty"],
     images: ["/images/products/product-45.jpg"],
+    colors: [{ title: "سفید", hex: "#F8FAFC" }],
     shortDescription:
       "کابل اصل اپل در بسته‌بندی پلمپ، شارژ سریع ۲۰ وات و سازگاری کامل با آیفون‌های لایتنینگ.",
     description: [
@@ -138,6 +140,7 @@ export const products: Product[] = [
     soldCount: 260,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-44.jpg"],
+    colors: [{ title: "مشکی", hex: "#111827" }, { title: "قرمز", hex: "#DC2626" }],
     shortDescription:
       "کابل بافته‌شده MEIDOU با سری‌های آلومینیومی، شارژ ۳ وات پایدار و عمر طولانی.",
     description: [
@@ -187,6 +190,7 @@ export const products: Product[] = [
     soldCount: 480,
     badges: ["replacement"],
     images: ["/images/products/product-43.png"],
+    colors: [{ title: "مشکی", hex: "#1F2937" }, { title: "سفید", hex: "#FFFFFF" }],
     shortDescription:
       "کابل میکرو یو‌اس‌بی با روکش نرم، مناسب لوازم جانبی، اسپیکر و دستگاه‌های قدیمی.",
     description: [
@@ -218,6 +222,7 @@ export const products: Product[] = [
     soldCount: 220,
     badges: ["original", "warranty"],
     images: ["/images/products/product-41.jpg"],
+    colors: [{ title: "سفید", hex: "#F8FAFC" }],
     shortDescription:
       "شارژر اصل شیائومی ۳۳ وات همراه کابل تایپ‌سی، پشتیبانی از QC 3.0 و حفاظت چندلایه.",
     description: [
@@ -266,6 +271,7 @@ export const products: Product[] = [
     soldCount: 350,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-24.png"],
+    colors: [{ title: "مشکی", hex: "#0F172A" }],
     shortDescription:
       "شارژر فندکی دو پورت با توان ۳۸ وات، نمایشگر ولتاژ باتری خودرو و حفاظت هوشمند.",
     description: [
@@ -320,6 +326,7 @@ export const products: Product[] = [
     soldCount: 165,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-52.jpg"],
+    colors: [{ title: "مشکی", hex: "#111827" }],
     shortDescription:
       "هدست گیمینگ با میکروفون حذف نویز، درایور ۵۰ میلی‌متری و نور RGB.",
     description: [
@@ -350,6 +357,7 @@ export const products: Product[] = [
     soldCount: 142,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-57.jpg"],
+    colors: [{ title: "مشکی", hex: "#111827" }, { title: "نقره‌ای", hex: "#CBD5E1" }],
     shortDescription:
       "هدست حرفه‌ای OVLENG با صدای ۷.۱ کاناله، کابل روکش‌دار و میکروفون مشترک.",
     description: [
@@ -383,6 +391,7 @@ export const products: Product[] = [
     soldCount: 820,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-48.png"],
+    colors: [{ title: "مشکی", hex: "#1F2937" }],
     shortDescription:
       "تریگر مکانیکی چهار انگشتی با کلیک حساس، مناسب پابجی موبایل و کالاف دیوتی.",
     description: [
@@ -434,6 +443,7 @@ export const products: Product[] = [
     soldCount: 670,
     badges: ["oem"],
     images: ["/images/products/product-49.png"],
+    colors: [{ title: "مشکی", hex: "#111827" }, { title: "سفید", hex: "#E5E7EB" }],
     shortDescription:
       "تریگر شش‌انگشتی AK-66 با پایه تنظیم ارتفاع و کلیک هویجی برای موبایل گیمرها.",
     description: [
@@ -479,6 +489,7 @@ export const products: Product[] = [
     soldCount: 210,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-21.png"],
+    colors: [{ title: "مشکی", hex: "#0F172A" }, { title: "سفید", hex: "#F1F5F9" }],
     shortDescription:
       "فن برقی مخصوص گیمینگ با چرخش ۶۰۰۰ دور، کاهش دما تا ۱۵ درجه و نور RGB.",
     description: [
@@ -518,6 +529,7 @@ export const products: Product[] = [
     soldCount: 2_400,
     badges: ["replacement"],
     images: ["/images/products/product-38.png"],
+    colors: [{ title: "مشکی", hex: "#1F2937" }],
     shortDescription:
       "انگشتی نانویی برای اسکرول روان روی صفحه، بدون لک و تعریق در جلسات طولانی.",
     description: [
@@ -549,6 +561,7 @@ export const products: Product[] = [
     soldCount: 180,
     badges: ["replacement", "warranty"],
     images: ["/images/products/product-36.png"],
+    colors: [{ title: "نقره‌ای", hex: "#D1D5DB" }, { title: "مشکی", hex: "#374151" }],
     shortDescription:
       "مبدل OTG برای اتصال فلش، هارد و لوازم USB به آیفون و آیپد با پشتیبانی از فایل‌سیستم APFS.",
     description: [
@@ -584,6 +597,7 @@ export const products: Product[] = [
     soldCount: 420,
     badges: ["replacement"],
     images: ["/images/products/product-40.jpg"],
+    colors: [{ title: "سفید", hex: "#F8FAFC" }],
     shortDescription:
       "پایه شارژ مغناطیسی سازگار با ساعت‌های اپل واچ و گلکسی واچ.",
     description: [
@@ -613,6 +627,7 @@ export const products: Product[] = [
     soldCount: 190,
     badges: ["replacement"],
     images: ["/images/products/product-35.png"],
+    colors: [{ title: "مشکی", hex: "#111827" }, { title: "سرمه‌ای", hex: "#1E3A8A" }, { title: "صورتی", hex: "#EC4899" }, { title: "سفید", hex: "#F5F5F5" }],
     shortDescription:
       "بند سیلیکونی نرم با قفل سریع، ضد تعریق و مناسب استفاده روزمره و ورزش.",
     description: [
@@ -641,6 +656,7 @@ export const products: Product[] = [
     soldCount: 260,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-22.jpg"],
+    colors: [{ title: "مشکی", hex: "#0F172A" }],
     shortDescription: "شارژر فندکی CR-004؛ مناسب شارژ سریع و راحت گوشی در خودرو با طراحی جمع‌وجور و کاربری آسان. خرید از ژیان دیجیتال.",
     description: [
       "شارژر فندکی CR-004؛ شارژ مطمئن و سریع در مسیرهای روزمره",
@@ -669,6 +685,7 @@ export const products: Product[] = [
     soldCount: 340,
     badges: ["original", "warranty"],
     images: ["/images/products/product-26.png"],
+    colors: [{ title: "مشکی", hex: "#111827" }],
     shortDescription: "شارژر فندکی سامسونگ با شارژ ایمن و طراحی جمع‌وجور؛ مناسب استفاده روزانه در خودرو و خر ید از ژیان دیجیتال.",
     description: [
       "شارژر فندکی سامسونگ؛ شارژ مطمئن و سریع در مسیرهای روزمره",
@@ -698,6 +715,7 @@ export const products: Product[] = [
     soldCount: 510,
     badges: ["replacement"],
     images: ["/images/products/product-27.png"],
+    colors: [{ title: "سفید", hex: "#FFFFFF" }],
     shortDescription: "خرید هندزفری E5000 با صدای شفاف، طراحی راحت و مناسب مکالمه و موسیقی. انتخابی کاربردی و مقرون‌به‌صرفه از ژیان دیجیتال.",
     description: [
       "هندزفری E5000؛ انتخابی کاربردی برای تماس، موسیقی و استفاده روزمره",
@@ -725,6 +743,7 @@ export const products: Product[] = [
     soldCount: 290,
     badges: ["original", "warranty"],
     images: ["/images/products/product-29.png"],
+    colors: [{ title: "سفید", hex: "#F5F5F5" }],
     shortDescription: "خرید هندزفری سامسونگ AKG با صدای شفاف، طراحی راحت و مناسب مکالمه و موسیقی. انتخابی کاربردی برای استفاده روزانه.",
     description: [
       "هندزفری سامسونگ AKG؛ صدایی شفاف برای استفاده روزمره",
@@ -752,6 +771,7 @@ export const products: Product[] = [
     soldCount: 180,
     badges: ["oem"],
     images: ["/images/products/product-30.png"],
+    colors: [{ title: "مشکی", hex: "#1F2937" }, { title: "سفید", hex: "#F8FAFC" }],
     shortDescription: "هندزفری MD-L036 با صدای شفاف و طراحی راحت؛ مناسب موسیقی، تماس و استفاده روزمره. خرید از ژیان دیجیتال.",
     description: [
       "هندزفری MD-L036؛ انتخابی کاربردی برای صدایی شفاف و استفاده روزمره",
@@ -779,6 +799,7 @@ export const products: Product[] = [
     soldCount: 95,
     badges: ["replacement"],
     images: ["/images/products/product-31.png"],
+    colors: [{ title: "سفید", hex: "#FFFFFF" }],
     shortDescription: "هندزفری MO2 با طراحی راحت و صدای شفاف؛ گزینه‌ای کاربردی و مقرون‌به‌صرفه برای استفاده روزمره و مکالمه.",
     description: [
       "هندزفری MO2؛ انتخابی ساده، کاربردی و مناسب استفاده روزمره",
@@ -806,6 +827,7 @@ export const products: Product[] = [
     soldCount: 240,
     badges: ["oem"],
     images: ["/images/products/product-32.png"],
+    colors: [{ title: "مشکی", hex: "#111827" }],
     shortDescription: "کابل AUX مدل Pioneer با انتقال صدای شفاف و سازگا ری بالا؛ مناسب خودرو، اسپیکر و موبایل. خرید مطمئن از ژیان دیجیتال.",
     description: [
       "کابل AUX مدل Pioneer؛ اتصال ساده، صدای شفاف، استفاده راحت",
@@ -834,6 +856,7 @@ export const products: Product[] = [
     soldCount: 275,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-33.png"],
+    colors: [{ title: "مشکی", hex: "#1F2937" }, { title: "قرمز", hex: "#B91C1C" }],
     shortDescription: "خرید کابل Aux مدل LDNIO با کیفیت مناسب و اتصال پایدار؛ مناسب خودرو، اسپیکر و دستگاه‌های دارای جک ۳.۵ میلی‌متری.",
     description: [
       "کابل Aux مدل LDNIO؛ صدای شفاف و اتصال مطمئن برای استفاده روزمره",
@@ -862,6 +885,7 @@ export const products: Product[] = [
     soldCount: 130,
     badges: ["oem", "warranty"],
     images: ["/images/products/product-34.jpg"],
+    colors: [{ title: "مشکی", hex: "#0F172A" }, { title: "نقره‌ای", hex: "#9CA3AF" }],
     shortDescription: "خرید پایه نگه‌دارنده رومیزی L3T مدل L-381 با طراحی کاربردی، مناسب برای استفاده راحت‌تر از گوشی و تبلت روی میز.",
     description: [
       "پایه نگه‌دارنده رومیزی L3T مدل L-381؛ نظم، ثبات و راحتی در استفاده روزمره",
@@ -890,6 +914,7 @@ export const products: Product[] = [
     soldCount: 640,
     badges: ["oem"],
     images: ["/images/products/product-37.png"],
+    colors: [{ title: "نقره‌ای", hex: "#D1D5DB" }],
     shortDescription: "خرید مبدل OTG سامسونگ؛ مناسب اتصال فلش، موس و کیبورد به گوشی و تبلت با کاربری آسان و کیفیت قابل اعتماد.",
     description: [
       "مبدل OTG سامسونگ؛ اتصال سریع و ساده برای دنیای دیجیتال شما",
@@ -915,6 +940,7 @@ export const products: Product[] = [
     soldCount: 580,
     badges: ["replacement"],
     images: ["/images/products/product-39.png"],
+    colors: [{ title: "سفید", hex: "#F5F5F5" }],
     shortDescription: "خرید مبدل برق ۳ به ۲ با طراحی کاربردی و استفاده آسان؛ مناسب اتصال دوشاخه سه‌پین به پریزهای معمولی.",
     description: [
       "مبدل برق ۳ به ۲؛ راهکاری ساده و مطمئن برای استفاده روزمره",
@@ -940,6 +966,7 @@ export const products: Product[] = [
     soldCount: 60,
     badges: ["original", "warranty"],
     images: ["/images/products/product-42.jpg"],
+    colors: [{ title: "سفید", hex: "#F8FAFC" }],
     shortDescription: "کله و کابل شارژر شیاومی ۶۷ وات اصل سرکارتنی؛ شارژ سریع، کیفیت مطمئن و سازگاری عالی با گوشی‌های شیائومی.",
     description: [
       "اگر به‌دنبال یک شارژر مطمئن، سریع و سازگار با گوشی‌های شیائومی هستید، کله و کابل شارژر شیاومی ۶۷ وات (اصل سرکارتنی) یکی از بهترین انتخاب‌ها برای شماست. این پک اصلی، با کیفیت ساخت بالا و عملکرد پایدار، برای کاربرانی طراحی شده که هم به سرعت شارژ اهمیت می‌دهند و هم به سلامت باتری و ایمنی دستگاه خود. با استفاده از این شارژر، می‌توانید تجربه‌ای سریع‌تر، امن‌تر و حرفه‌ای‌تر از شارژ روزمره داشته باشید.",
@@ -971,6 +998,7 @@ export const products: Product[] = [
     soldCount: 720,
     badges: ["original"],
     images: ["/images/products/product-47.png"],
+    colors: [{ title: "صورتی", hex: "#F472B6" }, { title: "بنفش", hex: "#A855F7" }, { title: "سبز", hex: "#34D399" }],
     shortDescription: "عروسک شانسی لبوبو؛ هدیه‌ای فانتزی و ترندی برای بازی، دکور و کلکسیون. خرید مطمئن از ژیان دیجیتال.",
     description: [
       "عروسک شانسی لبوبو؛ انتخابی جذاب برای هدیه و کلکسیون",
@@ -996,6 +1024,7 @@ export const products: Product[] = [
     soldCount: 150,
     badges: ["oem"],
     images: ["/images/products/product-50.jpg"],
+    colors: [{ title: "مشکی", hex: "#111827" }, { title: "قرمز", hex: "#DC2626" }],
     shortDescription: "مینی اسپیکر JBL با طراحی جمع‌وجور و صدای شفاف؛ مناسب سفر، محل کار و استفاده روزمره. خرید از ژیان دیجیتال.",
     description: [
       "مینی اسپیکر JBL؛ صدای قابل‌حمل برای هر لحظه از روز",
@@ -1025,6 +1054,7 @@ export const products: Product[] = [
     soldCount: 110,
     badges: ["oem"],
     images: ["/images/products/product-53.jpg"],
+    colors: [{ title: "مشکی", hex: "#0F172A" }],
     shortDescription: "خرید هدفون گیمینگ E21 با صدای شفاف، میکروفون کاربردی و طراحی راحت؛ مناسب بازی، تماس و استفاده روزانه.",
     description: [
       "هدفون گیمینگ E21؛ تجربه‌ای راحت‌تر و دقیق‌تر برای بازی",
@@ -1050,6 +1080,7 @@ export const products: Product[] = [
     soldCount: 45,
     badges: ["oem"],
     images: ["/images/products/product-54.jpg"],
+    colors: [{ title: "کرمی", hex: "#D6C7B0" }, { title: "مشکی", hex: "#1F2937" }],
     shortDescription: "هدفون گیمینگ OVLENG با صدای شفاف، میکروفون کاربردی و راحتی بالا؛ انتخابی مناسب برای بازی، فیلم و استفاده روزمره.",
     description: [
       "هدفون گیمینگ OVLENG؛ ترکیب راحتی، صدا و هیجان در یک انتخاب هوشمند",

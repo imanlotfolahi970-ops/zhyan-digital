@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { categoryMap } from "@/lib/categories";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { cn } from "@/lib/utils";
@@ -35,6 +35,9 @@ export function SmartImage({
   priority = false,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
   const meta = categoryMap.get(category);
   const gradient = meta?.gradient ?? ["#0ea5e9", "#6366f1"];
   const showImage = src && !failed;

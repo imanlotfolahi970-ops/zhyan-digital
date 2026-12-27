@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
+  Check,
   ChevronLeft,
   Gift,
   Layers,
+  Palette,
   RefreshCcw,
   ShieldCheck,
   ShoppingCart,
@@ -17,7 +19,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Product, Review, SpecKey } from "@/types";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { Price } from "@/components/ui/Price";
@@ -78,10 +80,28 @@ export function ProductDetail({ product }: { product: Product }) {
   const showToast = useUi((s) => s.showToast);
   const { modelId, clear: clearDevice } = useDevice();
 
-  const gallery = useMemo(() => galleryFor(product.images[0]), [product.images]);
+  const gallery = useMemo(() => {
+    const imgs = product.images.filter((img): img is string => !!img);
+    if (imgs.length > 1) return imgs;
+    return galleryFor(imgs[0]);
+  }, [product.images]);
   const [activeImage, setActiveImage] = useState(0);
   const [qty, setQty] = useState(1);
   const [tab, setTab] = useState<"description" | "reviews">("description");
+
+  const colors = product.colors ?? [];
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(
+    colors[0]?.title,
+  );
+  const activeColor = colors.find((c) => c.title === selectedColor) ?? colors[0];
+
+  // keep the gallery pointed at a valid frame of the *current* product
+  const galleryIndex = gallery.length > 0 ? Math.min(activeImage, gallery.length - 1) : 0;
+
+  useEffect(() => {
+    setActiveImage(0);
+    setSelectedColor(product.colors?.[0]?.title);
+  }, [product.slug, product.colors]);
 
   const category = categoryMap.get(product.category);
   const compatible = modelId ? isCompatible(product, modelId) : null;
@@ -142,20 +162,21 @@ export function ProductDetail({ product }: { product: Product }) {
             <div className="group relative aspect-square overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeImage}
-                  initial={{ opacity: 0, scale: 1.04 }}
+                  key={galleryIndex}
+                  initial={{ opacity: 1, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0"
                 >
                   <SmartImage
-                    src={gallery[activeImage]}
+                    src={gallery[galleryIndex]}
                     alt={product.title}
                     category={product.category}
                     brand={product.brand}
                     fill
                     priority
+                    className="h-full w-full"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     imgClassName="transition-transform duration-700 group-hover:scale-110"
                   />
@@ -183,7 +204,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     aria-label={`نمای ${i + 1}`}
                     className={cn(
                       "relative h-16 w-16 overflow-hidden rounded-xl border-2 transition-all focus-ring",
-                      i === activeImage
+                      i === galleryIndex
                         ? "border-primary"
                         : "border-transparent opacity-70 hover:opacity-100",
                     )}
@@ -194,6 +215,7 @@ export function ProductDetail({ product }: { product: Product }) {
                       category={product.category}
                       brand=""
                       fill
+                      className="h-full w-full"
                       sizes="64px"
                     />
                   </button>
@@ -243,6 +265,71 @@ export function ProductDetail({ product }: { product: Product }) {
               {toPersianDigits(product.soldCount)} فروش
             </span>
           </div>
+
+          {/* color selection */}
+          {colors.length > 0 && activeColor && (
+            <div className="mt-5 rounded-2xl border border-line bg-elevated/50 p-4 backdrop-blur">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-sm font-extrabold">
+                  <Palette className="h-4 w-4 text-primary" />
+                  رنگ
+                </span>
+                {colors.length > 1 && (
+                  <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">
+                    {activeColor.title}
+                  </span>
+                )}
+              </div>
+
+              {colors.length > 1 ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {colors.map((color) => {
+                    const selected = color.title === activeColor.title;
+                    return (
+                      <button
+                        key={color.title}
+                        type="button"
+                        onClick={() => setSelectedColor(color.title)}
+                        aria-pressed={selected}
+                        aria-label={`رنگ ${color.title}`}
+                        className={cn(
+                          "flex flex-col items-center gap-1.5 rounded-xl border px-3 py-2 transition-all focus-ring",
+                          selected
+                            ? "border-primary bg-primary/5 shadow-card"
+                            : "border-line bg-elevated/70 hover:border-primary/50 hover:bg-elevated",
+                        )}
+                      >
+                        <span
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10"
+                          style={{ backgroundColor: color.hex }}
+                        >
+                          {selected && (
+                            <Check
+                              className="h-4 w-4 text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.55)]"
+                              strokeWidth={3}
+                            />
+                          )}
+                        </span>
+                        <span className="text-[11px] font-bold text-ink">
+                          {color.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-line bg-elevated/70 px-3 py-2.5">
+                  <span
+                    className="h-6 w-6 shrink-0 rounded-full border border-black/10"
+                    style={{ backgroundColor: activeColor.hex }}
+                  />
+                  <span className="text-sm font-bold">
+                    رنگ: <span className="text-primary">{activeColor.title}</span>
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* price box */}
           <div className="mt-5 rounded-2xl border border-line bg-gradient-to-l from-primary/10 to-accent/10 p-4 backdrop-blur">
