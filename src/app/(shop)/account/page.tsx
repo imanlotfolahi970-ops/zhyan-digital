@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, KeyRound, LogIn, Mail, Phone, UserRound, Zap } from "lucide-react";
 import { useState } from "react";
 import { useUi } from "@/stores/ui";
-import { useCartCount } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
 
 const benefits = [
   "پیگیری لحظه‌ای سفارش‌ها",
@@ -18,7 +18,7 @@ export default function AccountPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
   const [submitted, setSubmitted] = useState(false);
   const showToast = useUi((s) => s.showToast);
-  const cartCount = useCartCount();
+  const { totalItems: cartCount } = useCartContext();
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

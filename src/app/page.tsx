@@ -17,7 +17,7 @@ import { Headphones, MessageCircle, Phone, Ticket } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="space-y-8 bg-page md:space-y-10">
+    <div className="space-y-8 bg-page pb-24 md:space-y-10 md:pb-12">
       <div className="space-y-3">
         <HeroSlider />
         <Stories />

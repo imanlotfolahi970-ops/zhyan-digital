@@ -11,24 +11,26 @@ import {
   X,
 } from "lucide-react";
 import { useEffect } from "react";
-import { useCart, useCartCount, useCartSubtotal } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
+import { getProductById } from "@/lib/products";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Price } from "@/components/ui/Price";
 import { Button } from "@/components/ui/Button";
 import { formatPrice, cn, toPersianDigits } from "@/lib/utils";
-
-const FREE_SHIPPING_THRESHOLD = 2_000_000;
-const SHIPPING_COST = 89_000;
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/cart-config";
 
 export function CartDrawer() {
-  const isOpen = useCart((s) => s.isOpen);
-  const close = useCart((s) => s.close);
-  const lines = useCart((s) => s.lines);
-  const setQty = useCart((s) => s.setQty);
-  const remove = useCart((s) => s.remove);
-  const count = useCartCount();
-  const subtotal = useCartSubtotal();
+  const {
+    items: lines,
+    totalItems: count,
+    subtotal,
+    isLoaded,
+    isOpen,
+    close,
+    updateQuantity: setQty,
+    removeItem: remove,
+  } = useCartContext();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -45,7 +47,7 @@ export function CartDrawer() {
 
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_COST;
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : SHIPPING_FEE;
   const total = subtotal + shipping;
 
   return (
@@ -131,6 +133,13 @@ export function CartDrawer() {
             {/* items */}
             <div className="flex-1 overflow-y-auto px-4 py-4">
               {lines.length === 0 ? (
+                !isLoaded ? (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
+                    <p className="text-sm font-semibold text-muted">
+                      در حال بارگذاری...
+                    </p>
+                  </div>
+                ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
                   <motion.span
                     initial={{ scale: 0.8, opacity: 0 }}
@@ -144,16 +153,24 @@ export function CartDrawer() {
                   <p className="max-w-[15rem] text-xs leading-relaxed text-muted">
                     هنوز محصولی انتخاب نکرده‌اید؛ از پیشنهاد شگفت‌انگیز شروع کنید.
                   </p>
-                  <Button href="/products" onClick={close} size="sm" className="mt-1">
-                    شروع خرید
-                  </Button>
+                  <span onClick={close}>
+                    <Button href="/products" size="sm" className="mt-1">
+                      شروع خرید
+                    </Button>
+                  </span>
                 </div>
+                )
               ) : (
                 <ul className="space-y-3">
                   <AnimatePresence initial={false}>
-                    {lines.map((line) => (
+                    {lines.map((line) => {
+                      const product = getProductById(line.productId);
+                      const swatch =
+                        line.colorHex ??
+                        product?.colors?.find((c) => c.title === line.color)?.hex;
+                      return (
                       <motion.li
-                        key={line.id}
+                        key={`${line.productId}-${line.color}`}
                         layout
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
@@ -163,14 +180,14 @@ export function CartDrawer() {
                       >
                         <div className="flex gap-3 rounded-2xl border border-line bg-elevated/60 p-3 backdrop-blur">
                           <Link
-                            href={`/products/${line.slug}`}
+                            href={`/products/${product?.slug ?? line.productId}`}
                             onClick={close}
                             className="shrink-0"
                           >
                             <SmartImage
                               src={line.image}
                               alt={line.title}
-                              category={line.category}
+                              category={product?.category ?? "cables"}
                               brand=""
                               className="h-20 w-20 rounded-xl border border-line bg-surface"
                               sizes="80px"
@@ -180,7 +197,7 @@ export function CartDrawer() {
                           <div className="flex min-w-0 flex-1 flex-col">
                             <div className="flex items-start justify-between gap-2">
                               <Link
-                                href={`/products/${line.slug}`}
+                                href={`/products/${product?.slug ?? line.productId}`}
                                 onClick={close}
                                 className="line-clamp-2 text-sm font-bold leading-snug hover:text-primary"
                               >
@@ -188,7 +205,7 @@ export function CartDrawer() {
                               </Link>
                               <button
                                 type="button"
-                                onClick={() => remove(line.id)}
+                                onClick={() => remove(line.productId, line.color)}
                                 aria-label="حذف"
                                 className="shrink-0 rounded-lg p-1.5 text-muted transition-all hover:bg-deal/10 hover:text-deal focus-ring"
                               >
@@ -196,18 +213,32 @@ export function CartDrawer() {
                               </button>
                             </div>
 
+                            {line.color && (
+                              <p className="mt-1 flex items-center gap-1.5 text-[11px] text-muted">
+                                {swatch && (
+                                  <span
+                                    className="h-3 w-3 shrink-0 rounded-full border border-black/10"
+                                    style={{ backgroundColor: swatch }}
+                                  />
+                                )}
+                                رنگ: <span className="font-bold text-ink">{line.color}</span>
+                              </p>
+                            )}
+
                             <div className="mt-auto flex items-end justify-between gap-2 pt-2">
                               <QuantityStepper
                                 size="sm"
-                                value={line.qty}
+                                value={line.quantity}
                                 max={line.maxQty}
-                                onChange={(q) => setQty(line.id, q)}
+                                onChange={(q) =>
+                                  setQty(line.productId, line.color, q)
+                                }
                               />
                               <div className="text-left">
-                                <Price price={line.price * line.qty} size="sm" />
-                                {line.qty > 1 && (
+                                <Price price={line.price * line.quantity} size="sm" />
+                                {line.quantity > 1 && (
                                   <p className="text-[10px] text-muted">
-                                    {formatPrice(line.price)} × {toPersianDigits(line.qty)}
+                                    {formatPrice(line.price)} × {toPersianDigits(line.quantity)}
                                   </p>
                                 )}
                               </div>
@@ -215,7 +246,8 @@ export function CartDrawer() {
                           </div>
                         </div>
                       </motion.li>
-                    ))}
+                      );
+                    })}
                   </AnimatePresence>
                 </ul>
               )}

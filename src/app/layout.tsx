@@ -4,7 +4,9 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { LiveSearch } from "@/components/search/LiveSearch";
 import { ToastHost } from "@/components/ui/ToastHost";
+import { BottomNav } from "@/components/BottomNav";
 import { ThemeProvider, themeScript } from "@/components/providers/ThemeProvider";
+import { CartProvider } from "@/components/providers/CartContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,6 +40,7 @@ export const viewport: Viewport = {
   ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -48,15 +51,18 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <ThemeProvider>
-          <Header />
-          {children}
-          <Footer />
-          <CartDrawer />
-          <LiveSearch />
-          <ToastHost />
-        </ThemeProvider>
+      <body className="pb-[calc(5.5rem_+_env(safe-area-inset-bottom))] md:pb-0">
+        <CartProvider>
+          <ThemeProvider>
+            <Header />
+            {children}
+            <Footer />
+            <BottomNav />
+            <CartDrawer />
+            <LiveSearch />
+            <ToastHost />
+          </ThemeProvider>
+        </CartProvider>
       </body>
     </html>
   );

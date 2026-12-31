@@ -104,6 +104,20 @@ export interface CartLine {
   maxQty: number;
 }
 
+/** A single line in the cart — one product + one selected color. */
+export interface CartItem {
+  productId: string;
+  title: string;
+  color: string;
+  colorHex?: string;
+  price: number;
+  originalPrice?: number;
+  quantity: number;
+  image?: string;
+  /** Upper bound for quantity (from Product.stockCount), never below 1. */
+  maxQty: number;
+}
+
 export interface Review {
   id: string;
   author: string;

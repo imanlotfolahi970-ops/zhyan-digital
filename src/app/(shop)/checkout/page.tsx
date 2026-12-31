@@ -12,11 +12,11 @@ import {
   Truck,
 } from "lucide-react";
 import { useState } from "react";
-import { useCart, useCartCount, useCartSubtotal } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
+import { getProductById } from "@/lib/products";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { formatPrice, toPersianDigits, cn } from "@/lib/utils";
-
-const FREE_SHIPPING_THRESHOLD = 2_000_000;
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/cart-config";
 
 const shippingMethods = [
   { id: "post", label: "پست پیشتاز", hint: "۲ تا ۴ روز کاری", price: 89_000 },
@@ -25,10 +25,7 @@ const shippingMethods = [
 ];
 
 export default function CheckoutPage() {
-  const lines = useCart((s) => s.lines);
-  const clear = useCart((s) => s.clear);
-  const count = useCartCount();
-  const subtotal = useCartSubtotal();
+  const { items: lines, totalItems: count, subtotal, clearCart } = useCartContext();
 
   const [method, setMethod] = useState("post");
   const [placed, setPlaced] = useState<string | null>(null);
@@ -52,7 +49,7 @@ export default function CheckoutPage() {
       const code = `ZY-${Math.floor(100000 + Math.random() * 900000)}`;
       setPlaced(code);
       setSubmitting(false);
-      clear();
+      clearCart();
     }, 1200);
   };
 
@@ -197,7 +194,7 @@ export default function CheckoutPage() {
                       <span>
                         <span className="block text-sm font-bold">{m.label}</span>
                         <span className="text-[11px] text-muted">
-                          {m.id === "post" && price === 0 ? "رایگان (بالای ۲ میلیون)" : m.hint}
+                          {m.id === "post" && price === 0 ? "رایگان (بالای ۳ میلیون)" : m.hint}
                         </span>
                       </span>
                     </span>
@@ -240,12 +237,14 @@ export default function CheckoutPage() {
             </h2>
 
             <ul className="mb-4 max-h-72 space-y-3 overflow-y-auto pl-1">
-              {lines.map((line) => (
-                <li key={line.id} className="flex gap-3">
+              {lines.map((line) => {
+                const product = getProductById(line.productId);
+                return (
+                <li key={`${line.productId}-${line.color}`} className="flex gap-3">
                   <SmartImage
                     src={line.image}
                     alt={line.title}
-                    category={line.category}
+                    category={product?.category ?? "cables"}
                     brand=""
                     className="h-14 w-14 shrink-0 rounded-lg border border-line bg-surface"
                     sizes="56px"
@@ -255,11 +254,12 @@ export default function CheckoutPage() {
                       {line.title}
                     </p>
                     <p className="mt-1 text-[11px] text-muted">
-                      {toPersianDigits(line.qty)} × {formatPrice(line.price)}
+                      {toPersianDigits(line.quantity)} × {formatPrice(line.price)}
                     </p>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
 
             <dl className="space-y-2 border-t border-line pt-4 text-sm">

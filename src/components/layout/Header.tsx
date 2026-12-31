@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CartIcon, LoginIcon, SearchIcon, UserProfileIcon } from "@/components/icons";
-import { useCart, useCartCount } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
 import { useUi } from "@/stores/ui";
 
 const megaLinks = [
@@ -15,8 +15,7 @@ const megaLinks = [
 ];
 
 export function Header() {
-  const count = useCartCount();
-  const openCart = useCart((s) => s.open);
+  const { totalItems: count, open: openCart } = useCartContext();
   const setSearchOpen = useUi((s) => s.setSearchOpen);
 
   return (

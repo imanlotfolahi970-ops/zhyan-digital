@@ -6,9 +6,9 @@ import { Check, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/types";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { useCart } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
 import { useUi } from "@/stores/ui";
-import { discountPercent, formatPrice } from "@/lib/utils";
+import { discountPercent, formatPrice, toPersianDigits } from "@/lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -16,7 +16,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = 0 }: ProductCardProps) {
-  const add = useCart((s) => s.add);
+  const { addItem } = useCartContext();
   const showToast = useUi((s) => s.showToast);
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,17 +26,8 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
   const percent = discountPercent(product.price, product.originalPrice);
 
   const handleAdd = () => {
-    if (!product.inStock) return;
-    add({
-      id: product.id,
-      slug: product.slug,
-      title: product.title,
-      price: product.price,
-      originalPrice: product.originalPrice,
-      image: product.images[0],
-      category: product.category,
-      maxQty: Math.max(1, product.stockCount),
-    });
+    if (!product.inStock || product.stockCount <= 0) return;
+    addItem(product, product.colors?.[0]?.title ?? "پیش‌فرض");
     showToast("به سبد خرید اضافه شد");
     setAdded(true);
     if (timer.current) clearTimeout(timer.current);
@@ -107,6 +98,12 @@ export function ProductCard({ product, priority = 0 }: ProductCardProps) {
             <div className="last_price flex justify-end text-sm text-product-discount line-through">
               {formatPrice(product.originalPrice)}
             </div>
+          )}
+
+          {product.stockCount > 0 && (
+            <p className="mt-1 text-[10px] font-semibold text-muted">
+              موجودی: {toPersianDigits(product.stockCount)} عدد
+            </p>
           )}
         </div>
       </div>

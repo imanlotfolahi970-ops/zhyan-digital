@@ -35,7 +35,7 @@ import { categoryMap } from "@/lib/categories";
 import { deviceName } from "@/lib/devices";
 import { isCompatible } from "@/lib/catalog";
 import { galleryFor, toPersianDigits, cn } from "@/lib/utils";
-import { useCart } from "@/stores/cart";
+import { useCartContext } from "@/components/providers/CartContext";
 import { useUi } from "@/stores/ui";
 import { useDevice } from "@/stores/device";
 import { useCountdown, useFlashTarget } from "@/lib/hooks";
@@ -75,8 +75,7 @@ function SpecIcon({ label }: { label: string }) {
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
-  const add = useCart((s) => s.add);
-  const openCart = useCart((s) => s.open);
+  const { addItem } = useCartContext();
   const showToast = useUi((s) => s.showToast);
   const { modelId, clear: clearDevice } = useDevice();
 
@@ -115,22 +114,10 @@ export function ProductDetail({ product }: { product: Product }) {
     .filter((key) => product.specs[key as SpecKey])
     .map((key) => ({ key: key as SpecKey, label: specLabels[key], value: product.specs[key as SpecKey]! }));
 
-  const handleAdd = (open = false) => {
-    add(
-      {
-        id: product.id,
-        slug: product.slug,
-        title: product.title,
-        price: product.price,
-        originalPrice: product.originalPrice,
-        image: product.images[0],
-        category: product.category,
-        maxQty: Math.max(1, product.stockCount),
-      },
-      qty,
-    );
+  const handleAdd = () => {
+    if (product.stockCount <= 0) return;
+    addItem(product, activeColor?.title ?? colors[0]?.title ?? "پیش‌فرض", qty);
     showToast("به سبد خرید اضافه شد");
-    if (open) openCart();
   };
 
   return (
@@ -402,18 +389,29 @@ export function ProductDetail({ product }: { product: Product }) {
             {product.shortDescription}
           </p>
 
+          {product.stockCount > 0 && (
+            <p className="mt-4 inline-flex items-center gap-2 rounded-xl bg-success/15 px-4 py-2.5 text-base font-black text-success shadow-card">
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-success" />
+              موجودی: {toPersianDigits(product.stockCount)} عدد
+            </p>
+          )}
+
           {/* actions */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <QuantityStepper
               value={qty}
               onChange={setQty}
-              max={Math.max(1, product.stockCount)}
+              max={
+                Number.isFinite(product.stockCount)
+                  ? Math.max(1, product.stockCount)
+                  : undefined
+              }
             />
             <Button
               size="lg"
               variant="primary"
               disabled={!product.inStock}
-              onClick={() => handleAdd(true)}
+              onClick={handleAdd}
               className="flex-1 min-w-[13rem]"
             >
               <ShoppingCart className="h-5 w-5" />
@@ -424,7 +422,7 @@ export function ProductDetail({ product }: { product: Product }) {
               variant="deal"
               disabled={!product.inStock}
               onClick={() => {
-                handleAdd(true);
+                handleAdd();
                 router.push("/checkout");
               }}
               className="flex-1 min-w-[10rem]"
